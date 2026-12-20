@@ -1,241 +1,685 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11110f"><meta name="description" content="UGC Agency India connects brands with talented UGC creators across the world. Discover creators and build content that connects.">
-<title>UGC Agency India — Creator-led content, worldwide</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UGC Agency India — Global UGC Creators in Every Category</title>
+<meta name="description" content="UGC Agency India matches brands with UGC creators in every category — beauty, skincare, fashion, food, travel, tech, fitness, comedy, lifestyle and more — from a global creator network. Share your brief, we match the creator, you get a video ready to post or run as an ad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#11110f;--panel:#191916;--panel2:#20201b;--paper:#f1eee5;--muted:#aaa79d;--gold:#c5a46a;--gold2:#e2c995;--line:rgba(235,225,205,.14);--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:700}.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}.muted{color:var(--muted)}.gold{color:var(--gold2)}.topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:30;background:rgba(17,17,15,.92);backdrop-filter:blur(16px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:37px;height:37px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font:18px var(--serif);transform:rotate(45deg)}.brandmark span{transform:rotate(-45deg)}.brandname{font-size:12px;line-height:1.25;letter-spacing:.15em;font-weight:700}.brandname small{display:block;color:var(--muted);font-size:9px;letter-spacing:.24em;margin-top:4px}.navlinks{display:flex;align-items:center;gap:30px;color:#d3d0c7;font-size:12px}.navlinks a:hover{color:var(--gold2)}.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--gold);background:var(--gold);color:#171611;padding:12px 19px;font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;transition:.2s}.navcta:hover,.btn:hover{background:var(--gold2);border-color:var(--gold2);transform:translateY(-1px)}.btn.outline{background:transparent;color:var(--gold2)}.btn.outline:hover{background:var(--gold);color:#171611}.menu{display:none;background:none;border:0;color:var(--paper);font-size:23px}
-.hero{position:relative;overflow:hidden;padding:105px 0 92px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 78% 35%,rgba(166,132,74,.15),transparent 36%),linear-gradient(115deg,#11110f 40%,#171711)}.hero:after{content:"";position:absolute;right:-170px;top:40px;width:560px;height:560px;border:1px solid rgba(197,164,106,.15);border-radius:50%;box-shadow:0 0 0 48px rgba(197,164,106,.025),0 0 0 96px rgba(197,164,106,.02);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:55px;position:relative;z-index:1}.hero h1{font-size:clamp(46px,6.5vw,82px);line-height:1.03;margin:19px 0 23px;max-width:750px}.hero h1 em{font-style:normal;color:var(--gold2)}.hero p{max-width:540px;color:#b9b5aa;font-size:15px;line-height:1.9}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:31px}.hero-note{display:flex;align-items:center;gap:13px;margin-top:44px;color:#9b988e;font-size:11px;letter-spacing:.04em}.hero-note:before{content:"";width:38px;height:1px;background:var(--gold)}.hero-art{min-height:380px;position:relative;display:flex;align-items:center;justify-content:center}.art-frame{width:min(100%,360px);aspect-ratio:4/5;border:1px solid rgba(197,164,106,.55);padding:13px;position:relative;transform:rotate(2deg)}.art-inner{height:100%;background:linear-gradient(150deg,rgba(197,164,106,.17),transparent 45%),linear-gradient(35deg,#29271e,#151512);display:flex;flex-direction:column;justify-content:space-between;padding:26px;position:relative;overflow:hidden}.art-inner:before{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(226,201,149,.3);border-radius:50%;right:-40px;top:55px;box-shadow:0 0 0 25px rgba(226,201,149,.03),0 0 0 50px rgba(226,201,149,.025)}.art-top,.art-bottom{position:relative;z-index:1}.art-number{font:clamp(74px,10vw,118px)/1 var(--serif);color:var(--gold2);letter-spacing:-.08em}.art-caption{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#c7bda8}.art-bottom strong{font:25px var(--serif);display:block;max-width:220px}.art-bottom small{display:block;color:#aaa397;font-size:10px;letter-spacing:.12em;margin-top:12px;text-transform:uppercase}
-.stats{border-bottom:1px solid var(--line);background:#151512}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:25px 0}.stat{padding:4px 30px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{font:29px var(--serif);color:var(--gold2);display:block}.stat span{font-size:10px;color:#aaa79d;letter-spacing:.16em;text-transform:uppercase}
-section{scroll-margin-top:90px}.section{padding:90px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}.section-head h2{font-size:clamp(34px,4.4vw,53px);line-height:1.1;margin:10px 0 0}.section-head p{max-width:390px;color:var(--muted);font-size:13px;margin:0}.creator-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}.control{background:#191916;color:var(--paper);border:1px solid var(--line);padding:12px 14px;min-width:0;outline:none}.control:focus{border-color:var(--gold)}.creator-tools input{flex:1;min-width:190px}.creator-tools select{min-width:165px}.directory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.creator-card{background:var(--panel);border:1px solid var(--line);min-width:0;transition:.25s;overflow:hidden}.creator-card:hover{border-color:rgba(197,164,106,.55);transform:translateY(-3px)}.creator-media{height:185px;background:linear-gradient(145deg,#302c20,#171714);position:relative;overflow:hidden;display:grid;place-items:center}.creator-media img,.creator-media video{width:100%;height:100%;object-fit:cover}.creator-placeholder{font:58px var(--serif);color:rgba(226,201,149,.8);letter-spacing:-.06em}.creator-tag{position:absolute;left:13px;top:13px;background:rgba(17,17,15,.85);border:1px solid rgba(226,201,149,.3);padding:5px 9px;color:var(--gold2);font-size:9px;letter-spacing:.14em;text-transform:uppercase}.creator-body{padding:18px}.creator-body h3{font:23px var(--serif);margin:0 0 4px}.creator-location{font-size:11px;color:#aaa79d}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 17px}.chip{border:1px solid var(--line);padding:4px 8px;color:#c5c0b5;font-size:9px;letter-spacing:.04em}.creator-link{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:13px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}.empty{padding:36px;border:1px dashed var(--line);color:var(--muted);text-align:center;grid-column:1/-1}
-.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}.join-copy{position:sticky;top:115px}.join-copy h2{font-size:clamp(38px,4.6vw,58px);line-height:1.08;margin:13px 0 18px}.join-copy p{color:var(--muted);font-size:13px;max-width:390px}.join-points{margin-top:32px;display:grid;gap:13px}.join-point{display:flex;gap:13px;color:#d3cfc4;font-size:12px}.join-point i{font-style:normal;color:var(--gold2)}.form-panel{background:#191916;border:1px solid var(--line);padding:28px}.form-title{font:26px var(--serif);margin:0 0 5px}.form-sub{color:var(--muted);font-size:11px;margin:0 0 23px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{min-width:0}.field.full{grid-column:1/-1}.field label,.group-label{display:block;font-size:10px;color:#c8c3b7;letter-spacing:.1em;text-transform:uppercase;margin:0 0 7px}.field input,.field select,.field textarea{width:100%;background:#11110f;border:1px solid var(--line);padding:12px 13px;color:var(--paper);outline:none;border-radius:0;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field input::placeholder,.field textarea::placeholder{color:#77746c}.field select option{background:#191916}.field textarea{resize:vertical;min-height:82px}.hint{font-size:10px;color:#8e8a80;margin-top:5px}.checks{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid var(--line);font-size:10px;color:#d1ccc1}.check input{accent-color:var(--gold)}.upload{border:1px dashed rgba(197,164,106,.4);padding:13px;background:#141411}.upload input{border:0;padding:0;background:none}.submit-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:21px}.form-status{font-size:11px;color:var(--gold2);min-height:20px}.brand-section{background:#171713;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.brand-grid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:35px;padding:50px 0}.brand-grid h2{font:34px var(--serif);margin:8px 0}.brand-grid p{font-size:12px;color:var(--muted);margin:0}.footer{padding:38px 0 26px}.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:center;padding-bottom:27px;border-bottom:1px solid var(--line)}.footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:18px;color:#77746b;font-size:10px}.footer-links{display:flex;gap:20px;color:#bdb8ac;font-size:11px}.mobile-nav{display:none}
-@media(max-width:850px){.hero-grid{grid-template-columns:1fr .7fr;gap:25px}.hero-art{min-height:310px}.directory-grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:30px}.join-copy{position:static}.join-points{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.wrap{width:min(100% - 32px,540px)}.topbar{height:66px}.navlinks{display:none}.menu{display:block}.navcta{padding:10px 12px;font-size:9px}.brandmark{width:32px;height:32px}.brandname{font-size:10px}.hero{padding:66px 0 55px}.hero-grid{grid-template-columns:1fr;gap:35px}.hero h1{font-size:51px}.hero p{font-size:13px}.hero-art{min-height:270px}.art-frame{width:235px;aspect-ratio:4/4.6}.art-number{font-size:78px}.stats-grid{padding:18px 0}.stat{padding:4px 13px}.stat strong{font-size:23px}.stat span{font-size:8px;letter-spacing:.1em}.section{padding:65px 0}.section-head{display:block}.section-head p{margin-top:14px}.section-head h2{font-size:39px}.directory-grid{grid-template-columns:1fr}.creator-media{height:205px}.creator-tools{display:grid;grid-template-columns:1fr 1fr}.creator-tools input{grid-column:1/-1}.creator-tools select{width:100%;min-width:0}.form-panel{padding:18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.join-points{grid-template-columns:1fr}.brand-grid{grid-template-columns:1fr;padding:38px 0}.brand-grid h2{font-size:30px}.footer-top,.footer-bottom{display:block}.footer-links{margin-top:18px;flex-wrap:wrap}.footer-bottom span{display:block;margin-top:8px}.mobile-nav{display:none;position:absolute;top:65px;left:0;right:0;background:#171713;border-bottom:1px solid var(--line);padding:18px 22px;z-index:50}.mobile-nav.open{display:grid;gap:15px}.mobile-nav a{font-size:12px;color:#ddd8ce}}
-
-/* Cross-device refinements */
-img,video,iframe{max-width:100%}
-button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
-.wrap,.nav,.hero-grid,.split,.form-panel,.creator-card{min-width:0}
-.hero-grid>*,.split>*,.section-head>*,.brand-grid>*{min-width:0}
-.field input,.field select,.field textarea,.control{max-width:100%;min-width:0}
-.creator-card,.creator-body,.creator-location{overflow-wrap:anywhere}
-@media(max-width:900px){
- .navlinks{display:none}
- .menu{display:block}
- .mobile-nav{position:absolute;top:77px;left:0;right:0;background:#171713;border-bottom:1px solid var(--line);padding:18px 22px;z-index:50}
- .mobile-nav.open{display:grid;gap:15px}
- .mobile-nav a{font-size:12px;color:#ddd8ce;padding:5px 0}
- .nav{position:relative}
+/* Design language matched to Siddharth's live site: Playfair Display + DM Sans,
+   dark charcoal #11110f, paper #f1eee5, gold #c5a46a / #e2c995, hairlines,
+   tiny uppercase letterspaced labels, flat panels, minimal radius. */
+:root{
+  --bg:#11110f; --panel:#191916; --panel2:#20201b; --paper:#f1eee5;
+  --muted:#aaa79d; --gold:#c5a46a; --gold2:#e2c995; --line:rgba(235,225,205,.14);
+  --line-strong:rgba(235,225,205,.28); --dark-text:#171611;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:var(--sans);font-size:16px;font-weight:400;background:var(--bg);color:var(--paper);line-height:1.65;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--dark-text)}
+img{max-width:100%}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:1px solid var(--gold2);outline-offset:3px}
+.wrap{width:min(1160px,92%);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--panel2);color:var(--paper);padding:.6rem 1rem;z-index:200}
+.skip:focus{left:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--paper)}
+/* Micro-labels */
+.kicker,.eyebrow{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.kicker{display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--gold);flex:none}
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(17,17,15,.96);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:1.4rem;padding:16px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--paper);line-height:1.2}
+.logo:hover{text-decoration:none}
+.logo-mark{width:44px;height:44px;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-family:var(--serif);font-size:13px;letter-spacing:.14em;flex:none}
+.logo>span:last-child{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.01em}
+.logo small{display:block;font-family:var(--sans);font-weight:500;color:var(--muted);font-size:9px;letter-spacing:.22em;text-transform:uppercase;margin-top:3px}
+nav.main{display:flex;gap:30px;margin-left:auto;flex-wrap:wrap}
+nav.main a{color:var(--paper);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+nav.main a:hover{color:var(--gold2);text-decoration:none}
+.header-ctas{display:flex;gap:10px;flex-wrap:wrap}
+/* Buttons — rectangular, letterspaced */
+.btn{display:inline-block;padding:15px 30px;border-radius:2px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;text-align:center;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.btn:hover{text-decoration:none}
+.btn-primary,.btn-plum{background:var(--gold);color:var(--dark-text)}
+.btn-primary:hover,.btn-plum:hover{background:var(--gold2)}
+.btn-ghost{background:transparent;color:var(--paper);border-color:var(--line-strong)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-sm{padding:11px 20px;font-size:10px}
+/* Hero */
+.hero{padding:105px 0 80px;border-bottom:1px solid var(--line)}
+.eyebrow{display:block;margin-bottom:26px}
+.hero h1{font-size:clamp(46px,6.5vw,82px);line-height:1.05;letter-spacing:-.01em;max-width:13em;margin-bottom:26px}
+.hero h1 .accent{color:var(--gold2);font-style:italic}
+.hero p.lead{font-size:18px;color:#d8d3c6;max-width:40em}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:42px 0 64px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.stat{padding:26px 28px 4px 0}
+.stat+.stat{border-left:1px solid var(--line);padding-left:28px}
+.stat b{display:block;font-family:var(--serif);font-size:34px;font-weight:500;line-height:1.1;color:var(--gold2);margin-bottom:8px}
+.stat span{color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+/* Sections */
+section{padding:92px 0}
+section.alt{background:#141412;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.tint{background:#151511;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(34px,4.4vw,52px);line-height:1.1;margin:18px 0 16px}
+.section-sub{color:var(--muted);max-width:44em;margin-bottom:48px;font-size:16px}
+.grid{display:grid;gap:22px}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:36px 32px}
+.step-num{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--gold);line-height:1;padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.card h3{font-size:23px;font-weight:600;margin-bottom:12px}
+.card p{color:var(--muted);font-size:15px}
+/* Directory */
+.dir-tools{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.search-box{flex:1 1 280px}
+input,select,textarea{width:100%;padding:13px 15px;border:1px solid var(--line-strong);border-radius:2px;background:#141412;color:var(--paper);font-family:var(--sans);font-size:15px;color-scheme:dark}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+input::placeholder,textarea::placeholder{color:#8e8a80}
+label{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:9px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{padding:9px 16px;border-radius:2px;border:1px solid var(--line-strong);background:transparent;color:#d8d3c6;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .2s ease,color .2s ease,background .2s ease}
+.chip:hover{border-color:var(--gold);color:var(--gold2)}
+.chip[aria-pressed="true"]{background:var(--gold);color:var(--dark-text);border-color:var(--gold)}
+.dir-status{color:var(--muted);margin-bottom:18px;font-size:13px;letter-spacing:.04em}
+.creator-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.show-more-row{text-align:center;margin-top:36px}
+@media(max-width:1020px){.creator-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.creator-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.creator{background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s ease}
+.creator:hover{border-color:rgba(197,164,106,.5)}
+.creator-top{background:var(--panel2);border-bottom:1px solid var(--line);padding:20px 20px 16px;min-height:78px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.creator-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.creator-initial{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1;color:var(--gold)}
+.creator-body{padding:20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.creator-body h3{font-size:20px;font-weight:600;line-height:1.25}
+.loc{color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.tags{display:flex;gap:4px 8px;flex-wrap:wrap}
+.tag{color:var(--gold2);font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tag:not(:last-child)::after{content:" ·";color:var(--muted)}
+.meta{color:var(--muted);font-size:13px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.creator .btn{margin-top:auto;width:100%;padding:12px 10px;font-size:9.5px;letter-spacing:.14em}
+.creator .sample{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+/* Packages */
+.pack{position:relative;display:flex;flex-direction:column}
+.pack.popular{border-color:var(--gold)}
+.pack .badge{position:absolute;top:-11px;left:32px;background:var(--gold);color:var(--dark-text);font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:0}
+.price{font-family:var(--serif);font-size:42px;font-weight:500;color:var(--paper);line-height:1.1;margin:14px 0 10px}
+.price small{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.pack ul{list-style:none;margin:24px 0 32px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:11px;color:var(--muted);font-size:15px}
+.pack ul li::before{content:"— ";color:var(--gold)}
+.pack .btn{margin-top:auto;width:100%}
+.terms{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:30px 32px;color:var(--paper)}
+.terms strong{font-family:var(--serif);font-size:20px;font-weight:600}
+.terms ul{margin:14px 0 0 18px;color:var(--muted);font-size:15px;display:grid;gap:6px}
+/* Forms */
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:40px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.field.full{grid-column:1/-1}
+.req{color:var(--gold2)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:7px;letter-spacing:0;text-transform:none}
+fieldset{border:1px solid var(--line-strong);border-radius:2px;padding:20px}
+legend{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 8px}
+.checks{display:flex;flex-wrap:wrap;gap:12px 22px}
+.checks label{font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--paper);display:flex;gap:8px;align-items:center;margin:0}
+.checks input{width:auto;accent-color:var(--gold)}
+.consent{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--paper);line-height:1.55}
+.consent input{width:auto;margin-top:4px;accent-color:var(--gold)}
+.form-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.confirm{display:none;margin-top:22px;background:rgba(197,164,106,.08);border:1px solid var(--gold);color:var(--gold2);border-radius:2px;padding:18px 20px;font-size:15px}
+.confirm.show{display:block}
+.two-col{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+@media(max-width:860px){
+  .two-col{grid-template-columns:1fr;gap:36px}
+  nav.main{display:none}
+  section{padding:64px 0}
+  .hero{padding:68px 0 56px}
+  .hero h1{font-size:clamp(40px,11vw,54px)}
+  .form-card{padding:26px 22px}
+  .card{padding:28px 24px}
 }
 @media(max-width:640px){
- .navcta{max-width:150px;white-space:normal;text-align:center;line-height:1.3}
- .hero h1{font-size:clamp(39px,10vw,51px)}
- .hero-art{width:100%}
- .stats-grid{min-width:0}
- .stat{min-width:0;overflow-wrap:anywhere}
- .creator-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .creator-tools input{grid-column:1/-1}
- .form-panel{min-width:0}
- .upload input{width:100%;max-width:100%;font-size:11px}
- .submit-row .btn{width:100%}
- .footer-links a{padding:4px 0}
+  body{font-size:15.5px}
+  .stats{grid-template-columns:1fr}
+  .stat{padding:18px 0}
+  .stat+.stat{border-left:none;border-top:1px solid var(--line);padding-left:0}
+  .creator-top{padding:16px 14px 12px;min-height:64px}
+  .creator-initial{font-size:26px}
+  .creator-body{padding:14px;gap:7px}
+  .creator-body h3{font-size:17px}
+  .creator .btn{padding:11px 6px;font-size:9px;letter-spacing:.1em}
+  .header-ctas .btn{padding:10px 14px}
 }
-@media(max-width:380px){
- .wrap{width:calc(100% - 24px)}
- .brandname{letter-spacing:.09em;font-size:9px}
- .navcta{font-size:8px;padding:8px}
- .hero h1{font-size:38px}
- .stat{padding:4px 8px}
- .stat strong{font-size:19px}
- .stat span{font-size:7px}
- .creator-tools{grid-template-columns:1fr}
- .creator-tools input{grid-column:auto}
-}
-
-
-.directory-pagination{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:26px 0 0}
-.directory-pagination button{background:#191916;color:var(--paper);border:1px solid var(--line);padding:10px 16px;min-height:42px;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.08em}
-.directory-pagination button:hover:not(:disabled),.directory-pagination button.active{border-color:var(--gold);color:var(--gold2)}
-.directory-pagination button:disabled{opacity:.35;cursor:not-allowed}
-.directory-page-info{color:var(--muted);font-size:11px;padding:0 8px}
-.directory-hint{display:none;color:var(--muted);font-size:10px;letter-spacing:.08em;margin:0 0 12px}
-.directory-hint span{color:var(--gold2);font-size:15px;margin-left:5px}
-@media(max-width:640px){
- .directory-hint{display:block}
- .directory-grid{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 14px;scroll-snap-type:x mandatory;scroll-padding:2px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
- .directory-grid::-webkit-scrollbar{height:3px}
- .directory-grid::-webkit-scrollbar-thumb{background:rgba(197,164,106,.55);border-radius:10px}
- .directory-grid .creator-card{flex:0 0 min(82vw,330px);scroll-snap-align:start}
- .directory-grid .creator-media{height:190px}
- .directory-pagination{margin-top:16px}
-}
-
+/* Founder / contact / footer */
+.founder{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.monogram{width:128px;height:128px;border:1px solid var(--gold);background:var(--panel);color:var(--gold2);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:58px;font-weight:500;flex:none;border-radius:2px}
+.founder p{color:var(--muted);font-size:16px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.contact-card a{font-weight:500;word-break:break-word;font-size:16px}
+footer{background:#0d0d0b;color:var(--muted);border-top:1px solid var(--line);padding:68px 0 44px}
+footer a{color:var(--gold2)}
+footer strong{font-family:var(--serif);font-size:22px;font-weight:600}
+.foot-in{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.foot-links{display:flex;gap:26px;flex-wrap:wrap}
+.foot-links a{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--paper)}
+.foot-links a:hover{color:var(--gold2);text-decoration:none}
+.legal{margin-top:44px;border-top:1px solid var(--line);padding-top:26px}
+.legal details{margin-bottom:14px}
+.legal summary{cursor:pointer;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--paper)}
+.legal p{color:var(--muted);font-size:14px;margin-top:10px;max-width:62em}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap nav">
-<a class="brand" href="#home" aria-label="UGC Agency India home"><div class="brandmark"><span>U</span></div><div class="brandname">UGC AGENCY INDIA<small>CREATOR NETWORK · WORLDWIDE</small></div></a>
-<nav class="navlinks"><a href="#creators">Creators</a><a href="#about">How it works</a><a href="#join">Join network</a><a href="#brands">For brands</a><a href="admin.html">Admin Login</a></nav>
-<div style="display:flex;gap:12px;align-items:center"><a class="navcta" href="#join">Become a creator <span>↗</span></a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
-<div class="mobile-nav" id="mobileNav"><a href="#creators">Creators</a><a href="#about">How it works</a><a href="#join">Join network</a><a href="#brands">For brands</a><a href="admin.html">Admin Login</a></div>
-</div></header>
-<main>
-<section class="hero" id="home"><div class="wrap hero-grid">
-<div><div class="eyebrow">A global creator network</div><h1 class="serif">Content that feels <em>real.</em><br>Stories that move people.</h1><p>We connect ambitious brands with authentic creators to make scroll-stopping UGC, product stories and social-first content — built for people, not just algorithms.</p><div class="hero-actions"><a class="btn" href="#creators">Explore creators <span>↗</span></a><a class="btn outline" href="#join">Join our network</a></div><div class="hero-note">India-rooted. Open to creators worldwide.</div></div>
-<div class="hero-art"><div class="art-frame"><div class="art-inner"><div class="art-top"><div class="eyebrow">Creator-first content</div><div class="art-number">UGC.</div><div class="art-caption">Made to connect</div></div><div class="art-bottom"><strong>Real voices.<br>Distinct stories.</strong><small>UGC Agency India · Est. 2025</small></div></div></div></div>
-</div></section>
-<div class="stats"><div class="wrap stats-grid"><div class="stat"><strong id="creatorCount">—</strong><span>Published creators</span></div><div class="stat"><strong>Worldwide</strong><span>Creator network</span></div><div class="stat"><strong>Creator-first</strong><span>Every collaboration</span></div></div></div>
-<section class="section" id="creators"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Creator directory</div><h2 class="serif">Discover creators.</h2></div><p>Find the right voice for your next campaign. Explore our growing network by name, location or content niche.</p></div>
-<div class="creator-tools"><input class="control" id="searchCreators" type="search" placeholder="Search creators, niches or city…"><select class="control" id="filterCountry"><option value="">All countries</option></select><select class="control" id="filterNiche"><option value="">All niches</option></select></div>
-<p class="directory-hint">Swipe to explore creator profiles <span aria-hidden="true">→</span></p><div class="directory-grid" id="directory"><div class="empty">Loading creator directory…</div></div>
-<div class="directory-pagination" id="directoryPagination" aria-label="Creator directory pages"></div>
-</div></section>
-<section class="section" id="about" style="background:#151512;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Simple by design</div><h2 class="serif">Good content.<br>Clear collaboration.</h2></div><p>We make creator discovery and brand collaboration feel straightforward, thoughtful and human.</p></div><div class="stats-grid" style="padding:0"><div class="stat"><strong>01</strong><span>Discover the right creator</span><p class="muted" style="font-size:12px">Explore profiles and find a style that fits your brand.</p></div><div class="stat"><strong>02</strong><span>Share your brief</span><p class="muted" style="font-size:12px">Tell us about your product, campaign and content needs.</p></div><div class="stat"><strong>03</strong><span>Make something real</span><p class="muted" style="font-size:12px">We coordinate the next steps with the selected creator.</p></div></div></div></section>
-<section class="section" id="join"><div class="wrap split">
-<div class="join-copy"><div class="eyebrow">For creators</div><h2 class="serif">Your creativity deserves a bigger stage.</h2><p>Join a growing network of creators open to working with brands. Share your details and portfolio — our team will review your application.</p><div class="join-points"><div class="join-point"><i>✦</i><span>Open to creators worldwide</span></div><div class="join-point"><i>✦</i><span>Multiple niches and formats</span></div><div class="join-point"><i>✦</i><span>One simple application</span></div></div></div>
-<div class="form-panel"><h3 class="form-title">Creator application</h3><p class="form-sub">Fields marked * are required. Your contact details are shared only with our team.</p>
-<form id="creatorForm"><div class="form-grid">
-<div class="field"><label for="fullName">Full name *</label><input id="fullName" required maxlength="100" placeholder="Your name"></div>
-<div class="field"><label for="creatorType">Creator type *</label><select id="creatorType" required><option value="">Select type</option><option>UGC Creator</option><option>Influencer</option><option>Both UGC & Influencer</option><option>Video Editor</option></select></div>
-<div class="field"><label for="country">Country *</label><select id="country" required><option value="">Loading countries…</option></select></div>
-<div class="field"><label for="state">State / Region *</label><select id="state" required disabled><option value="">Select country first</option></select></div>
-<div class="field"><label for="city">City *</label><select id="city" required disabled><option value="">Select state first</option></select></div>
-<div class="field"><label for="email">Email *</label><input id="email" type="email" required placeholder="you@example.com"></div>
-<div class="field"><label for="whatsapp">WhatsApp number *</label><input id="whatsapp" required type="tel" placeholder="Include country code"></div>
-<div class="field"><label for="instagram">Instagram profile *</label><input id="instagram" required type="url" placeholder="https://instagram.com/…"></div>
-<div class="field"><label for="portfolio">Portfolio / sample link</label><input id="portfolio" type="url" placeholder="Drive, Instagram, website…"></div>
-<div class="field"><label for="averageViews">Average views</label><select id="averageViews"><option value="">Select range</option><option>Below 1K</option><option>1K–10K</option><option>10K–50K</option><option>50K–100K</option><option>100K+</option><option>Not applicable / New creator</option></select></div>
-<div class="field full"><span class="group-label">Your niches *</span><div class="checks" id="nicheChecks"></div></div>
-<div class="field full"><span class="group-label">Languages</span><div class="checks" id="languageChecks"></div></div>
-<div class="field full"><span class="group-label">Platforms</span><div class="checks" id="platformChecks"></div></div>
-<div class="field full"><span class="group-label">Content formats</span><div class="checks" id="formatChecks"></div></div>
-<div class="field full"><label for="bio">Tell us about your content</label><textarea id="bio" maxlength="700" placeholder="Your style, audience and the kind of content you create…"></textarea></div>
-<div class="field full"><label for="introVideo">Intro video (optional · MP4 / MOV / WebM · max 50 MB)</label><div class="upload"><input id="introVideo" type="file" accept="video/mp4,video/quicktime,video/webm"><div class="hint">You can upload directly from your iPhone. Only submit a video you have permission to share.</div></div></div>
-<div class="field full"><label class="check" style="display:inline-flex"><input id="consent" type="checkbox" required> I confirm these details are accurate and allow UGC Agency India to review my application.</label></div>
-</div><div class="submit-row"><button class="btn" type="submit" id="submitBtn">Submit application <span>↗</span></button><div class="form-status" id="formStatus" role="status"></div></div></form>
-<p class="hint" style="margin-top:17px">Already applied through our earlier form? Your previous Tally / Google Sheets submission route remains available <a href="https://tally.so/r/peBbXZ" target="_blank" rel="noopener" class="gold" style="text-decoration:underline">here</a>.</p>
-</div></div></section>
-<section class="brand-section" id="brands"><div class="wrap brand-grid"><div><div class="eyebrow">For brands & agencies</div><h2 class="serif">Have a brief? Let's make it happen.</h2><p>Tell us what you're building and we'll help you find creators who fit.</p><p style="margin-top:18px;line-height:2"><span class="gold">Email:</span> <a href="mailto:ugc.agency.india@gmail.com">ugc.agency.india@gmail.com</a><br><span class="gold">WhatsApp:</span> <a href="https://wa.me/919571377856" target="_blank" rel="noopener noreferrer">+91 95713 77856</a></p></div><div style="display:grid;gap:12px;justify-items:start"><a class="btn" href="mailto:ugc.agency.india@gmail.com?subject=Brand%20collaboration%20enquiry">Email us <span>↗</span></a><a class="btn outline" href="https://wa.me/919571377856?text=Hello%20UGC%20Agency%20India%2C%20I%20am%20interested%20in%20a%20collaboration." target="_blank" rel="noopener noreferrer">WhatsApp us <span>↗</span></a></div></div></section>
+<a class="skip" href="#creators">Skip to creators</a>
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="UGC Agency India home">
+      <span class="logo-mark" aria-hidden="true">UGC</span>
+      <span>UGC Agency India<small>Global Creator Network</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#creators">Creators</a>
+      <a href="#packages">Packages</a>
+      <a href="#how">How it works</a>
+      <a href="#for-creators">For Creators</a>
+    </nav>
+    <div class="header-ctas">
+      <a class="btn btn-primary btn-sm" href="#brief">For Brands</a>
+      <a class="btn btn-ghost btn-sm" href="#for-creators">Join as Creator</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">A global creator network · All categories</span>
+      <h1>Content that feels <span class="accent">real</span> — UGC creators in every category, from around the world.</h1>
+      <p class="lead">We connect ambitious brands with authentic creators across beauty, skincare, fashion, food, travel, tech, fitness, comedy, lifestyle and more. You share the brief, we match the right creator from our global network, and you get a scroll-stopping video ready to post or run as an ad.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#brief">Hire a Creator</a>
+        <a class="btn btn-ghost" href="#packages">View Packages</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>15</b><span>published creators</span></div>
+        <div class="stat"><b>All categories</b><span>beauty to tech, food to fitness</span></div>
+        <div class="stat"><b>Worldwide</b><span>global creator network</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>From brief to video, in three simple steps</h2>
+      <p class="section-sub">No chasing creators, no guesswork. One point of contact — us — from the first message to the final file.</p>
+      <div class="grid grid-3">
+        <div class="card"><div class="step-num" aria-hidden="true">01</div><h3>Share your brief</h3><p>Tell us about your product, the kind of video you want, your timeline and budget. It takes two minutes on the form below or on WhatsApp.</p></div>
+        <div class="card"><div class="step-num" aria-hidden="true">02</div><h3>We match the right creator</h3><p>We shortlist creators from our roster whose niche, language and style fit your brand, and confirm the final package price with you before anything starts.</p></div>
+        <div class="card"><div class="step-num" aria-hidden="true">03</div><h3>Video delivered</h3><p>The creator shoots and edits your UGC video. You receive the final file ready to post on your socials or run as an ad.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="creators" class="alt">
+    <div class="wrap">
+      <p class="kicker">Creator directory</p>
+      <h2>Meet our creators</h2>
+      <p class="section-sub">Creators across every category, from our global network. Browse by name, city or niche — found someone who fits your brand? Tap “Enquire for this creator” and we will take it from there.</p>
+      <div class="dir-tools">
+        <div class="search-box">
+          <label for="creator-search">Search creators</label>
+          <input id="creator-search" type="search" placeholder="Search by name or city…" autocomplete="off">
+        </div>
+      </div>
+      <div class="filters" id="niche-filters" role="group" aria-label="Filter by niche"></div>
+      <p class="dir-status" id="dir-status" role="status">Loading creators…</p>
+      <div class="creator-grid" id="creator-grid"></div>
+      <div class="show-more-row"><button class="btn btn-ghost" id="show-more" type="button" hidden>Show more creators</button></div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <p class="kicker">Packages</p>
+      <h2>Simple packages, one clear price</h2>
+      <p class="section-sub">Every package includes creator matching, script direction, shooting and editing. The final quote depends on the creator and your brief — we confirm it with you before work begins.</p>
+      <div class="grid grid-3">
+        <div class="card pack">
+          <h3>Trial Pack</h3>
+          <p class="price">₹8,999 <small>from · 1 video</small></p>
+          <p>Perfect for your first UGC video with us.</p>
+          <ul>
+            <li>1 UGC video (demo, testimonial or ad style)</li>
+            <li>Script direction + shoot + edit</li>
+            <li>Organic posting rights included</li>
+          </ul>
+          <a class="btn btn-ghost" href="#brief" data-package="Trial Pack (1 video, from ₹8,999)">Start with Trial</a>
+        </div>
+        <div class="card pack popular">
+          <span class="badge">Most popular</span>
+          <h3>Growth Pack</h3>
+          <p class="price">₹21,999 <small>· 3 videos</small></p>
+          <p>Three angles to test what your audience loves.</p>
+          <ul>
+            <li>3 UGC videos with different hooks</li>
+            <li>Script direction + shoot + edit</li>
+            <li>Organic posting rights included</li>
+          </ul>
+          <a class="btn btn-primary" href="#brief" data-package="Growth Pack (3 videos, ₹21,999)">Choose Growth</a>
+        </div>
+        <div class="card pack">
+          <h3>Ad Pack</h3>
+          <p class="price">₹34,999 <small>· 5 videos</small></p>
+          <p>Built for paid campaigns that need fresh creative.</p>
+          <ul>
+            <li>5 UGC videos with different hooks</li>
+            <li>Script direction + shoot + edit</li>
+            <li>30-day ad usage rights included</li>
+          </ul>
+          <a class="btn btn-ghost" href="#brief" data-package="Ad Pack (5 videos + 30-day ad usage, ₹34,999)">Choose Ad Pack</a>
+        </div>
+      </div>
+      <div class="terms">
+        <strong>Good to know</strong>
+        <ul>
+          <li>Delivery in 5–7 days from brief confirmation and product reaching the creator.</li>
+          <li>1 revision round included in every package.</li>
+          <li>Payment: 50% advance to book the creator, 50% on delivery of the final video.</li>
+          <li>Need something custom — more videos, a specific language, or longer ad usage? Tell us in the brief and we will quote it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="brief" class="tint">
+    <div class="wrap two-col">
+      <div>
+        <p class="kicker">For brands</p>
+        <h2>Share your brief</h2>
+        <p class="section-sub">Fill this in and it opens WhatsApp with your brief ready to send — just press send. Prefer email? There is an email option too. We reply with creator options and a confirmed quote.</p>
+        <p class="section-sub">Not sure which package fits? Pick “Not sure yet” and tell us about the product — we will suggest the right starting point.</p>
+      </div>
+      <form class="form-card" id="brief-form" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="b-brand">Brand name <span class="req">*</span></label><input id="b-brand" name="brand" required autocomplete="organization" placeholder="e.g. your brand name"></div>
+          <div class="field"><label for="b-person">Your name <span class="req">*</span></label><input id="b-person" name="person" required autocomplete="name" placeholder="Contact person"></div>
+          <div class="field"><label for="b-contact">WhatsApp number or email <span class="req">*</span></label><input id="b-contact" name="contact" required placeholder="So we can reply to you"></div>
+          <div class="field"><label for="b-category">Product category <span class="req">*</span></label>
+            <select id="b-category" name="category" required>
+              <option value="">Select category…</option><option>Beauty / Makeup</option><option>Skincare</option><option>Hair care</option><option>Fashion</option><option>Food &amp; Beverage</option><option>Travel</option><option>Tech / Gadgets</option><option>Health &amp; Fitness</option><option>Comedy / Entertainment</option><option>Lifestyle</option><option>Finance</option><option>Parenting</option><option>Other</option>
+            </select></div>
+          <div class="field"><label for="b-package">Package</label>
+            <select id="b-package" name="package">
+              <option>Not sure yet</option><option>Trial Pack (1 video, from ₹8,999)</option><option>Growth Pack (3 videos, ₹21,999)</option><option>Ad Pack (5 videos + 30-day ad usage, ₹34,999)</option><option>Custom</option>
+            </select></div>
+          <div class="field"><label for="b-videos">Number of videos</label><input id="b-videos" name="videos" type="number" min="1" max="100" placeholder="e.g. 3"></div>
+          <div class="field"><label for="b-type">Content type</label>
+            <select id="b-type" name="type"><option>Product demo</option><option>Testimonial / review</option><option>Ad creative</option><option>Unboxing</option><option>Mix of styles</option></select></div>
+          <div class="field"><label for="b-timeline">Timeline</label>
+            <select id="b-timeline" name="timeline"><option>Within 1 week</option><option>1–2 weeks</option><option>2–4 weeks</option><option>Flexible</option></select></div>
+          <div class="field"><label for="b-budget">Budget range</label>
+            <select id="b-budget" name="budget"><option>Under ₹10,000</option><option>₹10,000 – ₹25,000</option><option>₹25,000 – ₹50,000</option><option>Above ₹50,000</option><option>Not decided</option></select></div>
+          <div class="field"><label for="b-usage">Usage rights</label>
+            <select id="b-usage" name="usage"><option>Organic posting only</option><option>Ads (30 days)</option><option>Ads (longer / custom)</option><option>Not sure yet</option></select></div>
+          <div class="field full"><label for="b-notes">Anything else we should know?</label><textarea id="b-notes" name="notes" rows="3" placeholder="Product details, target audience, language preference, a creator you liked…"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Send brief on WhatsApp</button>
+          <a class="btn btn-ghost" id="brief-email" href="mailto:ugc.agency.india@gmail.com?subject=UGC%20creator%20brief">Send by email instead</a>
+        </div>
+        <p class="confirm" id="brief-confirm" role="status">WhatsApp should have opened with your brief filled in — just press send there, and we will reply with creator options and a confirmed quote.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="for-creators" class="alt">
+    <div class="wrap two-col">
+      <div>
+        <p class="kicker">For creators</p>
+        <h2>Create with brands. Get paid for content you love making.</h2>
+        <p class="section-sub">We are building a global roster of creators in every category — beauty, skincare, fashion, food, travel, tech, fitness, comedy, lifestyle, finance, parenting and more — for paid brand UGC projects. Wherever you are in the world, join the roster and when a brand brief fits your style, we bring the project to you — brief, product and payment handled through us.</p>
+        <p class="section-sub">Tell us your per-video rate honestly. It stays between you and us, and helps us match you with the right budgets.</p>
+      </div>
+      <form class="form-card" id="creator-form" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="c-name">Full name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="c-city">City <span class="req">*</span></label><input id="c-city" name="city" required placeholder="e.g. Indore"></div>
+          <div class="field"><label for="c-state">State / Region <span class="req">*</span></label><input id="c-state" name="state" required list="state-list" placeholder="e.g. Madhya Pradesh"><datalist id="state-list"></datalist></div>
+          <div class="field"><label for="c-country">Country <span class="req">*</span></label><input id="c-country" name="country" required placeholder="e.g. India" autocomplete="country-name"></div>
+          <div class="field"><label for="c-insta">Instagram handle <span class="req">*</span></label><input id="c-insta" name="instagram" required placeholder="@yourhandle"></div>
+          <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="c-whatsapp">WhatsApp number <span class="req">*</span></label><input id="c-whatsapp" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+91 …"></div>
+          <div class="field"><label for="c-type">Creator type</label>
+            <select id="c-type" name="creator_type"><option>UGC Creator</option><option>Influencer</option><option>Both</option><option>Video Editor</option></select></div>
+          <div class="field"><label for="c-views">Average views per video</label>
+            <select id="c-views" name="views"><option value="">Select range…</option><option>Under 1k</option><option>1k – 10k</option><option>10k – 50k</option><option>50k – 1 lakh</option><option>Above 1 lakh</option></select></div>
+          <div class="field"><label for="c-rate">Your per-video rate (₹) <span class="req">*</span></label><input id="c-rate" name="rate" type="number" min="0" step="100" required placeholder="e.g. 5000"><p class="hint">Private — only our team sees this.</p></div>
+          <div class="field full"><label for="c-portfolio">Portfolio / sample video link</label><input id="c-portfolio" name="portfolio" type="url" placeholder="Link to your best UGC-style video"></div>
+          <fieldset class="field full"><legend>Your niches <span class="req">*</span></legend>
+            <div class="checks" id="c-niches"></div>
+          </fieldset>
+          <fieldset class="field full"><legend>Languages you create in</legend>
+            <div class="checks" id="c-languages"></div>
+          </fieldset>
+          <div class="field full"><label for="c-bio">Tell us about your content</label><textarea id="c-bio" name="bio" rows="3" placeholder="Your style, what you love creating, brands you have worked with…"></textarea></div>
+          <div class="field full">
+            <label class="consent"><input type="checkbox" id="c-consent" required> <span>I allow UGC Agency India to publish my name, city, niches and sample video on this website so brands can discover me. <span class="req">*</span></span></label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-plum" type="submit" id="creator-submit">Submit application</button>
+          <a class="btn btn-ghost" id="creator-whatsapp-fallback" href="#" target="_blank" rel="noopener" hidden>Send on WhatsApp instead</a>
+        </div>
+        <p class="confirm" id="creator-confirm" role="status">Application received. Thank you — our team will review it and get back to you.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="founder">
+    <div class="wrap">
+      <p class="kicker">Meet the founder</p>
+      <h2>Hi, I’m Siddharth</h2>
+      <div class="founder">
+        <!-- TODO: replace this monogram block with Siddharth's photo: <img src="siddharth.jpg" alt="Siddharth, founder of UGC Agency India" width="118" height="118" style="border-radius:2px;object-fit:cover"> -->
+        <div class="monogram" aria-hidden="true">S</div>
+        <div style="max-width:44em">
+          <p>I started UGC Agency India because great creators and growing brands kept missing each other. Brands need content that feels like a real customer talking — and creators deserve paid work that respects their craft.</p>
+          <p style="margin-top:.7rem">When you work with us, you talk directly to me. I match your brief with the right creator, confirm one clear price upfront, and stay responsible until your video is delivered.</p>
+          <p style="margin-top:1rem"><a class="btn btn-primary btn-sm" href="https://wa.me/919571377856?text=Hi%20Siddharth%2C%20I%27d%20like%20to%20discuss%20a%20UGC%20creator%20campaign%20for%20my%20brand." target="_blank" rel="noopener">Chat with Siddharth</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2>Let’s make your next video</h2>
+      <p class="section-sub">Brand brief, creator application, or just a question — reach us wherever is easiest.</p>
+      <div class="contact-grid">
+        <div class="card contact-card"><h3>WhatsApp</h3><p>Fastest reply for briefs and enquiries.</p><p style="margin-top:.6rem"><a href="https://wa.me/919571377856?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20UGC%20creator%20campaign." target="_blank" rel="noopener">+91 95713 77856</a></p></div>
+        <div class="card contact-card"><h3>Email</h3><p>For detailed briefs and documents.</p><p style="margin-top:.6rem"><a href="mailto:ugc.agency.india@gmail.com?subject=UGC%20creator%20enquiry">ugc.agency.india@gmail.com</a></p></div>
+        <div class="card contact-card"><h3>Instagram</h3><p>See our latest creator work and updates.</p><p style="margin-top:.6rem"><a href="https://instagram.com/ugc_agency_india" target="_blank" rel="noopener">@ugc_agency_india</a></p></div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-top"><a class="brand" href="#home"><div class="brandmark"><span>U</span></div><div class="brandname">UGC AGENCY INDIA<small>CREATOR NETWORK · WORLDWIDE</small></div></a><div class="footer-links"><a href="#creators">Creators</a><a href="#join">Join network</a><a href="mailto:ugc.agency.india@gmail.com">Email</a><a href="https://wa.me/919571377856" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="admin.html">Admin</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> UGC Agency India. All rights reserved.</span><span>Built around real creators and real stories.</span></div></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <strong>UGC Agency India</strong>
+        <p>Creators in every category, from a global network — matched to your brand.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#creators">Creators</a><a href="#packages">Packages</a><a href="#brief">For Brands</a><a href="#for-creators">Join as Creator</a><a href="#contact">Contact</a><a href="admin.html">Admin</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <details id="privacy"><summary>Privacy</summary>
+        <p>When you send us a brief or creator application through this website, WhatsApp or email, we use those details only to respond to you, match creators with brands, and manage projects. Creator contact details and rates are never published on this website or shared with brands without the creator’s involvement in a project. To ask what we hold about you, or to have it deleted, email ugc.agency.india@gmail.com.</p>
+      </details>
+      <details id="terms"><summary>Terms</summary>
+        <p>Package prices shown are starting prices; the final quote is confirmed with you in writing before work begins and depends on the creator and brief. Delivery timelines start once the brief is confirmed and the product reaches the creator. One revision round is included per video. Ad usage beyond the period in your package needs a separate agreement. Payment is 50% in advance and 50% on delivery unless agreed otherwise in writing.</p>
+      </details>
+      <p>© <span id="year">2026</span> UGC Agency India. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
 <script>
 (function(){
-'use strict';
-const $=id=>document.getElementById(id);
-const cfg=window.SUPABASE_CONFIG||{};
-const sb=(window.supabase&&cfg.url&&cfg.anonKey)?window.supabase.createClient(cfg.url,cfg.anonKey):null;
-const niches=['Beauty','Skincare','Fashion','Lifestyle & Vlogs','Food','Travel','Tech','Gaming','Fitness','Comedy / Relatable Skits','Parenting','Home & Decor','Education','Finance','Other'];
-const languages=['Hindi','English','Tamil','Telugu','Bengali','Marathi','Gujarati','Kannada','Malayalam','Punjabi','Other'];
-const platforms=['Instagram','YouTube','TikTok','Facebook','Other'];
-const formats=['Reels','Short-form videos','Product demos','Unboxing','Testimonials','Talking head','Stories','Posts','Long-form videos'];
-function checks(id,items){$(id).innerHTML=items.map(v=>'<label class="check"><input type="checkbox" value="'+esc(v)+'"> '+esc(v)+'</label>').join('');}
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-checks('nicheChecks',niches);checks('languageChecks',languages);checks('platformChecks',platforms);checks('formatChecks',formats);
-$('year').textContent=new Date().getFullYear();
-$('menuBtn').addEventListener('click',()=>$('mobileNav').classList.toggle('open'));
-document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',()=>$('mobileNav').classList.remove('open')));
-function chosen(id){return Array.from($(id).querySelectorAll('input:checked')).map(x=>x.value);}
-async function loadCountries(){
-const el=$('country');el.innerHTML='<option value="">Choose country</option>';
-try{const res=await fetch('https://restcountries.com/v3.1/all?fields=name');if(!res.ok)throw Error('countries');const data=await res.json();data.map(x=>x.name&&x.name.common).filter(Boolean).sort((a,b)=>a.localeCompare(b)).forEach(n=>el.add(new Option(n,n)));el.value='India';await loadStates();}
-catch(e){['India','United States','United Kingdom','Canada','Australia','United Arab Emirates','Singapore','Pakistan','Bangladesh','Nepal'].forEach(n=>el.add(new Option(n,n)));el.value='India';await loadStates();}
+"use strict";
+var WA = "919571377856";
+var EMAIL = "ugc.agency.india@gmail.com";
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- Creator directory ---------- */
+var SUPABASE_URL = "https://tkvvfyrsngxcndpwjmmi.supabase.co";
+var SUPABASE_KEY = "sb_publishable_N5UpAiTPYFWIRfkU-sNIUg_jpaqkzfY";
+/* Snapshot from 20 Dec 2026 live review — used only if live data cannot load. */
+var SNAPSHOT = [
+ ["SHALINI","Noida","",["Comedy"]],["Khushi Pareek","Mumbai","",["Skincare","Beauty","Fashion"]],
+ ["Sahil Kinha","Faridabad","",["Travel","Lifestyle & Vlogs","Fashion"]],
+ ["Harshita Agarwal","Delhi","",["Beauty","Fashion"]],
+ ["Nikita Sawant","Chittorgarh","",["Skincare","Beauty","Fashion"]],
+ ["Naina","Bilaspur","Chhattisgarh",["Skincare","Beauty","Fashion"]],
+ ["Asiya.Afiya","Chitradurga","",["Skincare","Beauty","Fashion"]],
+ ["Aashiyana Mansuri","Ujjain","",["Skincare","Beauty","Fashion"]],
+ ["Tanu","Rewa","",["Skincare","Beauty","Fashion"]],
+ ["Arti Gupta","Noida","",["Beauty","Fashion"]],
+ ["Saheb Bhattacherjee","Durgapur","West Bengal",["Fashion","Lifestyle & Vlogs","Travel"]],
+ ["Payal Garg","Delhi","",["Beauty","Skincare","Fashion"]],
+ ["Simran Sah","Aurangabad","Bihar",["Beauty","Skincare","Fashion"]],
+ ["Vanya Ritvi","Bangalore","Karnataka",["Beauty","Fashion","Food"]],
+ ["Sejal Jain","Indore","Madhya Pradesh",["Beauty","Skincare","Fashion"]]
+].map(function(r){return {full_name:r[0],city:r[1],state:r[2],niches:r[3],languages:[],platforms:[],portfolio_url:"",bio:""};});
+
+var creators = [], activeNiche = "All";
+var PAGE_SIZE = 6, visibleCount = PAGE_SIZE;
+var grid = document.getElementById("creator-grid");
+var statusEl = document.getElementById("dir-status");
+var filtersEl = document.getElementById("niche-filters");
+var searchEl = document.getElementById("creator-search");
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function cleanCity(city,state){
+  var c = String(city||"").trim();
+  c = c.replace(/,\s*Delhi$/i,"").replace(/^Delhi,\s*Delhi$/i,"Delhi").replace(/\s+Urban$/i,"");
+  if(state && c.toLowerCase().indexOf(String(state).toLowerCase())>-1) return c;
+  return state ? c + ", " + state : c;
 }
-async function loadStates(){
-const country=$('country').value,state=$('state'),city=$('city');state.disabled=true;city.disabled=true;state.innerHTML='<option value="">Loading states…</option>';city.innerHTML='<option value="">Select state first</option>';
-if(!country)return;
-try{const r=await fetch('https://countriesnow.space/api/v0.1/countries/states',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({country:country})});const j=await r.json();const arr=(j.data&&j.data.states)||[];state.innerHTML='<option value="">Choose state / region</option>';arr.map(x=>x.name).filter(Boolean).sort().forEach(n=>state.add(new Option(n,n)));if(!arr.length)state.add(new Option('Not listed — type below','Not listed'));state.disabled=false;}
-catch(e){state.innerHTML='<option value="">State list unavailable — use custom option</option><option value="Not listed">Not listed</option>';state.disabled=false;}
+function initials(name){
+  var parts = String(name||"?").replace(/[^A-Za-z ]/g," ").trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]||"?")[0] + (parts[1]?parts[1][0]:"")).toUpperCase();
 }
-async function loadCities(){
-const country=$('country').value,state=$('state').value,city=$('city');city.disabled=true;city.innerHTML='<option value="">Loading cities…</option>';
-if(!country||!state)return;
-try{const r=await fetch('https://countriesnow.space/api/v0.1/countries/state/cities',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({country:country,state:state})});const j=await r.json();const arr=j.data||[];city.innerHTML='<option value="">Choose city</option>';arr.sort().forEach(n=>city.add(new Option(n,n)));city.add(new Option('Other / not listed','Other / not listed'));city.disabled=false;}
-catch(e){city.innerHTML='<option value="">City list unavailable — choose Other</option><option value="Other / not listed">Other / not listed</option>';city.disabled=false;}
+function enquireLink(name){
+  var msg = "Hi, I'd like to enquire about creator " + name + " for a UGC video.\nBrand: \nProduct: \nBudget: \nTimeline: ";
+  return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
 }
-$('country').addEventListener('change',loadStates);$('state').addEventListener('change',loadCities);
-async function loadDirectory(){
-const root=$('directory');if(!sb){root.innerHTML='<div class="empty">Creator directory is temporarily unavailable. Please try again shortly.</div>';return;}
-const {data,error}=await sb.from('creator_profiles').select('id,full_name,city,state,country,primary_niche,niches,instagram_url,youtube_url,portfolio_url,intro_video_url,bio,published,profile_image_url').eq('published',true).order('created_at',{ascending:true});
-if(error){console.error(error);root.innerHTML='<div class="empty">We could not load the creator directory right now.</div>';return;}
-window.creatorRows=data||[];$('creatorCount').textContent=String(window.creatorRows.length).padStart(2,'0');
-const countries=[...new Set(window.creatorRows.map(x=>x.country).filter(Boolean))].sort();countries.forEach(n=>$('filterCountry').add(new Option(n,n)));
-const allN=[...new Set(window.creatorRows.flatMap(x=>(x.niches&&x.niches.length?x.niches:[x.primary_niche]).filter(Boolean)))].sort();allN.forEach(n=>$('filterNiche').add(new Option(n,n)));
-renderDirectory();
+function renderFilters(){
+  var counts = {};
+  creators.forEach(function(c){(c.niches||[]).forEach(function(n){counts[n]=(counts[n]||0)+1;});});
+  var niches = Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];}).slice(0,8);
+  filtersEl.innerHTML = "";
+  ["All"].concat(niches).forEach(function(n){
+    var b = document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent=n;
+    b.setAttribute("aria-pressed", n===activeNiche ? "true":"false");
+    b.addEventListener("click",function(){activeNiche=n;visibleCount=PAGE_SIZE;renderFilters();render();});
+    filtersEl.appendChild(b);
+  });
 }
-let directoryPage=1;
-const directoryPageSize=6;
-function renderDirectory(){
-const q=$('searchCreators').value.trim().toLowerCase(),country=$('filterCountry').value,niche=$('filterNiche').value;
-const rows=(window.creatorRows||[]).filter(p=>{
-const ns=p.niches&&p.niches.length?p.niches:[p.primary_niche||''];
-const text=[p.full_name,p.city,p.state,p.country,p.primary_niche,...ns].join(' ').toLowerCase();
-return (!q||text.includes(q))&&(!country||p.country===country)&&(!niche||ns.includes(niche));
+function render(){
+  var q = searchEl.value.trim().toLowerCase();
+  var list = creators.filter(function(c){
+    var inNiche = activeNiche==="All" || (c.niches||[]).indexOf(activeNiche)>-1;
+    var hay = (c.full_name+" "+cleanCity(c.city,c.state)+" "+(c.niches||[]).join(" ")).toLowerCase();
+    return inNiche && (!q || hay.indexOf(q)>-1);
+  });
+  var shown = Math.min(visibleCount, list.length);
+  statusEl.textContent = "Showing " + shown + " of " + list.length + (list.length===1?" creator":" creators") + (activeNiche!=="All" ? " in " + activeNiche : " on our global roster") + ".";
+  var moreBtn = document.getElementById("show-more");
+  if(list.length > PAGE_SIZE){
+    moreBtn.hidden = false;
+    moreBtn.textContent = visibleCount < list.length
+      ? "Show more creators (" + (list.length - visibleCount) + " more)"
+      : "Show fewer creators";
+  } else { moreBtn.hidden = true; }
+  if(!list.length){
+    grid.innerHTML = '<div class="card" style="grid-column:1/-1"><h3>No creators match that search yet</h3><p>Tell us what you are looking for and we will find the right fit.</p><p style="margin-top:1rem"><a class="btn btn-primary btn-sm" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hi, I'm looking for a UGC creator for my brand. Product: \nNiche: \nBudget: ")+'" target="_blank" rel="noopener">Ask us on WhatsApp</a></p></div>';
+    return;
+  }
+  grid.innerHTML = list.slice(0, visibleCount).map(function(c){
+    var tags = (c.niches||[]).slice(0,3).map(function(n){return '<span class="tag">'+esc(n)+'</span>';}).join("");
+    var meta = [];
+    if(c.languages && c.languages.length) meta.push("Languages: " + c.languages.join(", "));
+    if(c.platforms && c.platforms.length) meta.push("Platforms: " + c.platforms.join(", "));
+    var bio = c.bio ? '<p class="meta" title="'+esc(c.bio)+'">'+esc(String(c.bio).slice(0,90))+(String(c.bio).length>90?"…":"")+'</p>' : "";
+    var sample = c.portfolio_url ? '<p class="sample"><a href="'+esc(c.portfolio_url)+'" target="_blank" rel="noopener">View sample work ↗</a></p>' : "";
+    return '<article class="creator"><div class="creator-top"><span class="creator-initial" aria-hidden="true">'+esc(initials(c.full_name))+'</span></div>'
+      + '<div class="creator-body"><h3>'+esc(c.full_name)+'</h3>'
+      + '<p class="loc">'+esc(cleanCity(c.city,c.state))+'</p>'
+      + '<div class="tags">'+tags+'</div>' + bio
+      + (meta.length?'<p class="meta">'+esc(meta.join(" · "))+'</p>':"")
+      + sample
+      + '<a class="btn btn-primary btn-sm" href="'+enquireLink(c.full_name)+'" target="_blank" rel="noopener">Enquire for this creator</a>'
+      + '</div></article>';
+  }).join("");
+}
+searchEl.addEventListener("input",function(){visibleCount=PAGE_SIZE;render();});
+document.getElementById("show-more").addEventListener("click",function(){
+  var total = creators.filter(function(c){
+    var q = searchEl.value.trim().toLowerCase();
+    var inNiche = activeNiche==="All" || (c.niches||[]).indexOf(activeNiche)>-1;
+    var hay = (c.full_name+" "+cleanCity(c.city,c.state)+" "+(c.niches||[]).join(" ")).toLowerCase();
+    return inNiche && (!q || hay.indexOf(q)>-1);
+  }).length;
+  visibleCount = visibleCount < total ? visibleCount + PAGE_SIZE : PAGE_SIZE;
+  render();
 });
-const pages=Math.max(1,Math.ceil(rows.length/directoryPageSize));
-directoryPage=Math.min(directoryPage,pages);
-const pageRows=rows.slice((directoryPage-1)*directoryPageSize,directoryPage*directoryPageSize);
-if(!rows.length){
-$('directory').innerHTML='<div class="empty">No creators match those filters yet. Try another search.</div>';
-$('directoryPagination').innerHTML='';
-return;
+
+function useSnapshot(note){
+  creators = SNAPSHOT;
+  renderFilters(); render();
+  statusEl.textContent += " " + note;
 }
-$('directory').innerHTML=pageRows.map(p=>{
-const loc=[p.city,p.state,p.country].filter(Boolean).join(', ');
-const initials=(p.full_name||'UG').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-const media=p.intro_video_url?'<video controls preload="metadata" playsinline src="'+esc(p.intro_video_url)+'"></video>':(p.profile_image_url?'<img loading="lazy" src="'+esc(p.profile_image_url)+'" alt="'+esc(p.full_name)+'">':'<div class="creator-placeholder">'+esc(initials)+'</div>');
-const tags=(p.niches&&p.niches.length?p.niches:[p.primary_niche||'UGC Creator']).slice(0,3).map(n=>'<span class="chip">'+esc(n)+'</span>').join('');
-const links=p.instagram_url?'<a href="'+esc(p.instagram_url)+'" target="_blank" rel="noopener noreferrer">Instagram profile ↗</a>':'<span>Creator profile</span>';
-return '<article class="creator-card"><div class="creator-media">'+media+'<span class="creator-tag">Featured creator</span></div><div class="creator-body"><h3>'+esc(p.full_name)+'</h3><div class="creator-location">'+esc(loc||'Worldwide')+'</div><div class="chips">'+tags+'</div><div class="creator-link">'+links+'<span>UGC</span></div></div></article>';
-}).join('');
-if(pages<=1){$('directoryPagination').innerHTML='';return;}
-let controls='<button type="button" data-page="'+(directoryPage-1)+'" '+(directoryPage===1?'disabled':'')+'>← Previous</button>';
-controls+='<span class="directory-page-info">Page '+directoryPage+' of '+pages+' · '+rows.length+' creators</span>';
-controls+='<button type="button" data-page="'+(directoryPage+1)+'" '+(directoryPage===pages?'disabled':'')+'>Next →</button>';
-$('directoryPagination').innerHTML=controls;
-$('directoryPagination').querySelectorAll('button[data-page]').forEach(button=>button.addEventListener('click',()=>{
-directoryPage=Number(button.dataset.page);renderDirectory();
-}));
+function loadCreators(){
+  if(location.protocol === "file:"){ useSnapshot(""); return; }
+  var cols = "full_name,city,state,niches,languages,platforms,portfolio_url,bio";
+  var url = SUPABASE_URL + "/rest/v1/creator_profiles?select=" + cols + "&published=eq.true&order=full_name.asc";
+  fetch(url,{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(rows){
+      if(!Array.isArray(rows) || !rows.length) throw new Error("empty");
+      creators = rows; renderFilters(); render();
+    })
+    .catch(function(){ useSnapshot("Live list could not load right now — showing our current roster. Message us on WhatsApp for the latest availability."); });
 }
-$('searchCreators').addEventListener('input',()=>{directoryPage=1;renderDirectory();});$('filterCountry').addEventListener('change',()=>{directoryPage=1;renderDirectory();});$('filterNiche').addEventListener('change',()=>{directoryPage=1;renderDirectory();});
-$('creatorForm').addEventListener('submit',async function(e){
-e.preventDefault();const status=$('formStatus'),btn=$('submitBtn');
-if(!sb){status.textContent='Application system is temporarily unavailable. Please use the earlier form link below.';return;}
-const selectedNiches=chosen('nicheChecks');if(!selectedNiches.length){status.textContent='Please select at least one niche.';return;}
-if(!$('state').value||!$('city').value){status.textContent='Please select your state and city.';return;}
-btn.disabled=true;btn.style.opacity='.6';status.textContent='Submitting your application…';
-let videoUrl=null;const file=$('introVideo').files[0];
-try{
-if(file){
-if(file.size>50*1024*1024)throw Error('Video must be 50 MB or smaller.');
-if(!['video/mp4','video/quicktime','video/webm'].includes(file.type))throw Error('Please choose an MP4, MOV or WebM video.');
-const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-const path='applications/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+safeName;
-const up=await sb.storage.from('creator-videos').upload(path,file,{upsert:false,contentType:file.type});
-if(up.error)throw up.error;
-videoUrl=sb.storage.from('creator-videos').getPublicUrl(up.data.path).data.publicUrl;
-}
-const payload={
-full_name:$('fullName').value.trim(),country:$('country').value,state:$('state').value,city:$('city').value,
-email:$('email').value.trim(),whatsapp:$('whatsapp').value.trim(),instagram_url:$('instagram').value.trim(),
-creator_type:$('creatorType').value,niches:selectedNiches,languages:chosen('languageChecks'),platforms:chosen('platformChecks'),
-formats:chosen('formatChecks'),average_views:$('averageViews').value||null,portfolio_url:$('portfolio').value.trim()||null,
-bio:$('bio').value.trim()||null,intro_video_url:videoUrl
-};
-const {error}=await sb.from('creator_applications').insert(payload);
-if(error)throw error;
-status.textContent='Application received. Thank you — our team will review it.';
-$('creatorForm').reset();$('country').value='India';await loadStates();window.scrollTo({top:$('join').offsetTop-70,behavior:'smooth'});
-}catch(err){console.error(err);status.textContent='Could not submit: '+(err.message||'Please try again.');}
-finally{btn.disabled=false;btn.style.opacity='1';}
+loadCreators();
+
+/* ---------- Package pre-select ---------- */
+document.querySelectorAll("[data-package]").forEach(function(a){
+  a.addEventListener("click",function(){
+    var sel = document.getElementById("b-package");
+    for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text===a.getAttribute("data-package")) sel.selectedIndex=i; }
+  });
 });
-loadCountries();loadDirectory();
+
+/* ---------- Brand brief form ---------- */
+function val(id){return document.getElementById(id).value.trim();}
+function briefText(){
+  var lines = ["Hi UGC Agency India, I'd like to share a brand brief.",
+    "Brand: "+val("b-brand"), "Name: "+val("b-person"), "Contact: "+val("b-contact"),
+    "Product category: "+val("b-category"), "Package: "+val("b-package")];
+  if(val("b-videos")) lines.push("Number of videos: "+val("b-videos"));
+  lines.push("Content type: "+val("b-type"), "Timeline: "+val("b-timeline"),
+    "Budget: "+val("b-budget"), "Usage rights: "+val("b-usage"));
+  if(val("b-notes")) lines.push("Notes: "+val("b-notes"));
+  return lines.join("\n");
+}
+var briefForm = document.getElementById("brief-form");
+briefForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!briefForm.checkValidity()){ briefForm.reportValidity(); return; }
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(briefText()),"_blank","noopener");
+  document.getElementById("brief-confirm").classList.add("show");
+});
+document.getElementById("brief-email").addEventListener("click",function(e){
+  if(!briefForm.checkValidity()){ e.preventDefault(); briefForm.reportValidity(); return; }
+  this.href = "mailto:"+EMAIL+"?subject="+encodeURIComponent("UGC brief — "+val("b-brand"))+"&body="+encodeURIComponent(briefText());
+});
+
+/* ---------- Creator application form ---------- */
+var STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
+var stateList = document.getElementById("state-list");
+STATES.forEach(function(s){var o=document.createElement("option");o.value=s;stateList.appendChild(o);});
+function buildChecks(elId,items,name){
+  var el=document.getElementById(elId);
+  items.forEach(function(item){
+    var l=document.createElement("label");
+    var i=document.createElement("input"); i.type="checkbox"; i.name=name; i.value=item;
+    l.appendChild(i); l.appendChild(document.createTextNode(" "+item));
+    el.appendChild(l);
+  });
+}
+buildChecks("c-niches",["Beauty","Skincare","Fashion","Hair care","Food","Travel","Fitness","Comedy","Lifestyle & Vlogs","Tech","Gaming","Finance","Parenting","Other"],"niches");
+buildChecks("c-languages",["Hindi","English","Tamil","Telugu","Bengali","Marathi","Gujarati","Kannada","Malayalam","Punjabi","Other"],"languages");
+function checked(name){
+  return Array.prototype.map.call(document.querySelectorAll('input[name="'+name+'"]:checked'),function(i){return i.value;});
+}
+var creatorForm = document.getElementById("creator-form");
+function creatorWhatsAppText(){
+  var niches = checked("niches"), langs = checked("languages");
+  var lines = ["Hi UGC Agency India, I'd like to join your creator roster.",
+    "Name: "+val("c-name"), "City: "+val("c-city")+", "+val("c-state")+", "+val("c-country"),
+    "Email: "+val("c-email"), "WhatsApp: "+val("c-whatsapp"),
+    "Instagram: "+val("c-insta"), "Creator type: "+val("c-type"),
+    "Niches: "+niches.join(", ")];
+  if(langs.length) lines.push("Languages: "+langs.join(", "));
+  if(val("c-views")) lines.push("Average views: "+val("c-views"));
+  lines.push("Per-video rate: ₹"+val("c-rate"));
+  if(val("c-portfolio")) lines.push("Portfolio/sample: "+val("c-portfolio"));
+  if(val("c-bio")) lines.push("About my content: "+val("c-bio"));
+  lines.push("I allow UGC Agency India to publish my name, city, niches and sample video on their website.");
+  return lines.join("\n");
+}
+creatorForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!creatorForm.checkValidity()){ creatorForm.reportValidity(); return; }
+  var niches = checked("niches");
+  if(!niches.length){ alert("Please select at least one niche."); return; }
+  var btn = document.getElementById("creator-submit");
+  var confirmEl = document.getElementById("creator-confirm");
+  var fallback = document.getElementById("creator-whatsapp-fallback");
+  var insta = val("c-insta");
+  if(insta && insta.indexOf("http")!==0) insta = "https://instagram.com/" + insta.replace(/^@/,"");
+  /* Same table + payload shape as the original website, so applications
+     land in the admin dashboard Siddharth already uses. Status defaults
+     to "new" in the database. Per-video rate has no column, so it is
+     folded into bio (private, admin-only) along with the consent note. */
+  var bioParts = [];
+  if(val("c-bio")) bioParts.push(val("c-bio"));
+  bioParts.push("Per-video rate: ₹" + val("c-rate"));
+  bioParts.push("Consent: creator allows UGC Agency India to publish name, city, niches and sample video on the website.");
+  var payload = {
+    full_name: val("c-name"), country: val("c-country"), state: val("c-state"), city: val("c-city"),
+    email: val("c-email"), whatsapp: val("c-whatsapp"), instagram_url: insta,
+    creator_type: val("c-type"), niches: niches, languages: checked("languages"),
+    platforms: ["Instagram"], formats: [], average_views: val("c-views") || null,
+    portfolio_url: val("c-portfolio") || null, bio: bioParts.join("\n"), intro_video_url: null
+  };
+  btn.disabled = true; btn.textContent = "Submitting…";
+  confirmEl.classList.remove("show"); fallback.hidden = true;
+  fetch(SUPABASE_URL + "/rest/v1/creator_applications", {
+    method: "POST",
+    headers: {apikey:SUPABASE_KEY, Authorization:"Bearer "+SUPABASE_KEY,
+              "Content-Type":"application/json", Prefer:"return=minimal"},
+    body: JSON.stringify(payload)
+  }).then(function(r){
+    if(!r.ok) return r.text().then(function(t){ throw new Error(r.status + " " + t.slice(0,160)); });
+    confirmEl.textContent = "Application received. Thank you — our team will review it and get back to you.";
+    confirmEl.classList.add("show");
+    creatorForm.reset();
+    document.getElementById("c-country").value = "India";
+  }).catch(function(err){
+    confirmEl.textContent = "We could not submit your application online just now. Please send it on WhatsApp instead — your details are filled in for you.";
+    confirmEl.classList.add("show");
+    fallback.href = "https://wa.me/"+WA+"?text="+encodeURIComponent(creatorWhatsAppText());
+    fallback.hidden = false;
+  }).finally(function(){ btn.disabled = false; btn.textContent = "Submit application"; });
+});
 })();
 </script>
-</body></html>
-<!-- GitHub Pages redeploy after repository rename -->
+</body>
+</html>

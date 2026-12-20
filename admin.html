@@ -1,78 +1,383 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UGC Agency India — Admin</title><style>
-:root{--ink:#f1eee5;--paper:#11110f;--white:#191916;--muted:#aaa79d;--line:#3a382f;--gold:#c5a46a}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,sans-serif}
-.wrap{max-width:1050px;margin:35px auto;padding:0 18px}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:42px}
-.panel{background:var(--white);border:1px solid var(--line);padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{width:100%;padding:12px;border:1px solid var(--line);background:#11110f;color:var(--ink);font:inherit}label{font-size:12px;font-weight:bold;display:block;margin-bottom:5px}
-.btn{padding:12px 18px;background:var(--gold);color:#171611;border:0;font-weight:bold;cursor:pointer}.btn.secondary{background:#302e27;color:#f1eee5;border:1px solid var(--line)}
-.row{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}.small{font-size:12px;color:var(--muted)}.hidden{display:none}.full{grid-column:1/-1}
-a{color:var(--gold)}summary{color:var(--gold2,#e2c995)}@media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.row{display:block}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — UGC Agency India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#11110f;--panel:#191916;--panel2:#20201b;--paper:#f1eee5;--muted:#aaa79d;--gold:#c5a46a;--gold2:#e2c995;--line:rgba(235,225,205,.14);--ink:#171611}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.6 "DM Sans",system-ui,sans-serif}
+.wrap{width:min(100% - 40px,1080px);margin:0 auto;padding:44px 0 80px}
+a{color:var(--gold2)}
+.kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h1{font:600 clamp(34px,5vw,52px)/1.08 "Playfair Display",Georgia,serif;margin:0 0 8px}
+h1 em{color:var(--gold2);font-style:italic;font-weight:500}
+h2{font:600 28px/1.15 "Playfair Display",Georgia,serif;margin:0}
+h3{font:600 21px/1.2 "Playfair Display",Georgia,serif;margin:0}
+.sub{color:var(--muted);max-width:42em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:26px;margin-top:26px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+label{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:12px 13px;color:var(--paper);font:inherit;font-size:15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:1px solid var(--gold);border-radius:2px;padding:12px 20px;font:600 11px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--gold2);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold)}
+.btn.small{padding:9px 14px;font-size:10px}
+.btn.danger{background:transparent;color:#e8a2a2;border-color:rgba(232,162,162,.4)}
+.btn:disabled{opacity:.55;cursor:wait}
+.status{color:var(--gold2);font-size:14px;min-height:22px;margin-top:12px}
+.small{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:26px}
+.stat{padding:20px 18px;border-left:1px solid var(--line)}.stat:first-child{border-left:0}
+.stat strong{display:block;font:600 34px "Playfair Display",Georgia,serif;color:var(--gold2)}
+.stat span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:2px;padding:20px;margin-top:16px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);font-size:9px;letter-spacing:.18em;text-transform:uppercase;padding:3px 8px;border-radius:2px;vertical-align:middle;margin-left:8px}
+.badge.dim{border-color:var(--line);color:var(--muted)}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:16px}
+.detail-grid .small{font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.detail-grid b{font-weight:500;word-break:break-word}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+details{margin-top:14px}summary{cursor:pointer;color:var(--gold2);font-size:13px}
+.profile-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.profile-row:last-child{border-bottom:0}
+.checkline{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--paper)}
+.checkline input{width:auto;accent-color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="index.html">← View website</a></p>
+  <p class="kicker">UGC Agency India · Private</p>
+  <h1>Admin <em>dashboard</em></h1>
+  <p class="sub">Yahan naye creator applications dikhenge. Creator pasand aaye toh <b>Publish</b> dabao — woh turant website ki creator directory mein dikhne lagega. Login wahi purana wala hai jo pehle admin page par use hota tha.</p>
 
-/* Cross-device admin layout */
-html{scroll-behavior:smooth}
-body{overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
-.wrap{width:min(1050px,100% - 32px);margin:clamp(16px,4vw,35px) auto;padding:0}
-.panel{min-width:0;overflow-wrap:anywhere}
-.grid>*{min-width:0}
-.field{display:block;max-width:100%;min-width:0;border-radius:0}
-textarea.field{resize:vertical}
-.row{flex-wrap:wrap;min-width:0}
-.row>div{min-width:0;overflow-wrap:anywhere}
-.row button{margin:4px 3px 4px 0;min-height:42px}
-.btn{min-height:42px;touch-action:manipulation}
-a{overflow-wrap:anywhere}
-@media(max-width:760px){
- .wrap{width:calc(100% - 28px);margin:18px auto}
- h1{font-size:clamp(30px,7vw,42px)}
- .panel{padding:16px;margin:13px 0}
- .grid{grid-template-columns:minmax(0,1fr)}
- .full{grid-column:auto}
- .row{display:flex;align-items:flex-start}
- .row>div:first-child{flex:1 1 100%}
- .row>div:last-child{flex:1 1 100%}
- .row button{max-width:100%}
-}
-@media(max-width:420px){
- .wrap{width:calc(100% - 20px)}
- .panel{padding:13px}
- .btn{padding:11px 13px;font-size:13px}
- .field{padding:11px;font-size:16px}
- .row{gap:8px}
+  <section id="login" class="panel">
+    <h2>Sign in</h2>
+    <form id="login-form" style="margin-top:18px">
+      <div class="grid">
+        <div><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+        <div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+      </div>
+      <p style="margin-top:18px"><button class="btn" type="submit" id="login-btn">Sign in</button></p>
+      <div class="status" id="login-status" role="status"></div>
+    </form>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="stats">
+      <div class="stat"><strong id="stat-new">—</strong><span>New applications</span></div>
+      <div class="stat"><strong id="stat-total">—</strong><span>Total applications</span></div>
+      <div class="stat"><strong id="stat-published">—</strong><span>Published creators</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="row"><h2>Creator applications</h2><button class="btn ghost small" id="logout-btn" type="button">Log out</button></div>
+      <p class="small">Naya creator form bharega toh uski application yahan sabse upar dikhegi. Details check karke <b>Publish creator</b> dabane se woh website par live ho jayega.</p>
+      <input id="app-search" type="search" placeholder="Search by name, city, email or status…" style="margin-top:14px" aria-label="Search applications">
+      <div id="applications"><p class="small">Loading…</p></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="editor-title">Add / edit creator profile</h2>
+      <p class="small">Application se “Edit &amp; publish” dabane par details yahan bhar jayengi. Photo/video purane profile se waise ke waise rehte hain.</p>
+      <form id="profile-form" style="margin-top:18px">
+        <input type="hidden" id="profile-id">
+        <div class="grid">
+          <div><label for="p-name">Name *</label><input id="p-name" required></div>
+          <div><label for="p-country">Country</label><input id="p-country" value="India"></div>
+          <div><label for="p-state">State / Region</label><input id="p-state"></div>
+          <div><label for="p-city">City</label><input id="p-city"></div>
+          <div><label for="p-email">Private email (not shown publicly)</label><input id="p-email" type="email"></div>
+          <div><label for="p-whatsapp">Private WhatsApp (not shown publicly)</label><input id="p-whatsapp"></div>
+          <div><label for="p-instagram">Instagram URL</label><input id="p-instagram"></div>
+          <div><label for="p-youtube">YouTube URL</label><input id="p-youtube"></div>
+          <div><label for="p-niches">Niches (comma separated)</label><input id="p-niches" placeholder="Beauty, Skincare, Fashion"></div>
+          <div><label for="p-languages">Languages (comma separated)</label><input id="p-languages" placeholder="Hindi, English"></div>
+          <div><label for="p-platforms">Platforms (comma separated)</label><input id="p-platforms" placeholder="Instagram, YouTube"></div>
+          <div><label for="p-portfolio">Portfolio / sample link</label><input id="p-portfolio"></div>
+          <div class="full"><label for="p-bio">Bio (shown on website)</label><textarea id="p-bio" rows="3"></textarea></div>
+          <div class="full"><label class="checkline"><input type="checkbox" id="p-published"> Publish in public directory</label></div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit" id="save-btn">Save profile</button>
+          <button class="btn ghost" type="button" id="clear-btn">Clear</button>
+        </div>
+        <div class="status" id="save-status" role="status"></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Creator profiles</h2>
+      <p class="small">Published creators website par dikhte hain. <b>Unpublish</b> karne se creator website se hat jayega, data delete nahi hoga.</p>
+      <div id="profiles"><p class="small">Loading…</p></div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+"use strict";
+var SUPABASE_URL = "https://tkvvfyrsngxcndpwjmmi.supabase.co";
+var SUPABASE_KEY = "sb_publishable_N5UpAiTPYFWIRfkU-sNIUg_jpaqkzfY";
+var $ = function(id){return document.getElementById(id);};
+var sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+var apps = [], profiles = [], editingMedia = {intro_video_url:null, profile_image_url:null};
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function msg(id,t){$(id).textContent=t;}
+function arr(v){return Array.isArray(v)?v.join(", "):(v||"");}
+function csv(id){return $(id).value.split(",").map(function(x){return x.trim();}).filter(Boolean);}
+/* Application bio carries private rate + consent notes — never publish those lines. */
+function publicBio(bio){
+  return String(bio||"").split("\n").filter(function(line){
+    return !/^Per-video rate:/i.test(line.trim()) && !/^Consent:/i.test(line.trim());
+  }).join("\n").trim() || null;
 }
 
-</style></head><body><div class="wrap"><p><a href="index.html">← View website</a></p><h1>Admin dashboard</h1><p class="small">Private team access only. Never share your admin login or API secret keys.</p>
-<section id="login" class="panel"><h2>Sign in</h2><div class="grid"><div><label>Email</label><input class="field" id="email" type="email" autocomplete="username"></div><div><label>Password</label><input class="field" id="password" type="password" autocomplete="current-password"></div></div><p><button class="btn" id="loginBtn">Sign in</button></p><div id="loginStatus" class="small"></div></section>
-<section id="app" class="hidden"><div class="panel"><div class="row"><h2>Creator applications</h2><button class="btn secondary" id="logoutBtn">Log out</button></div><div class="grid" style="margin:12px 0"><div class="panel"><div class="small">Total applications</div><h2 id="totalApps" style="margin:4px 0">—</h2></div><div class="panel"><div class="small">Awaiting review</div><h2 id="newApps" style="margin:4px 0">—</h2></div></div><input class="field" id="applicationSearch" placeholder="Search by creator, city, email or status" style="margin:8px 0 14px"><div id="applications">Loading…</div></div>
-<div class="panel"><h2 id="editorTitle">Add / edit creator profile</h2><form id="profileForm"><input type="hidden" id="profile_id"><div class="grid">
-<div><label>Name *</label><input class="field" id="name" required></div><div><label>Country</label><input class="field" id="country" value="India"></div><div class="full"><label>Creator profile photo (JPG / PNG / WebP, max 5 MB)</label><input class="field" id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"><div class="small" id="photoStatus"></div></div>
-<div><label>State / Region</label><input class="field" id="state"></div><div><label>City</label><input class="field" id="city"></div>
-<div><label>Email (private)</label><input class="field" id="private_email" type="email"></div><div><label>WhatsApp (private)</label><input class="field" id="private_whatsapp"></div>
-<div class="full"><label>Niches (comma separated)</label><input class="field" id="niches" placeholder="Beauty, Lifestyle, Tech"></div>
-<div><label>Instagram URL</label><input class="field" id="instagram_url" type="url" placeholder="https://instagram.com/"></div><div><label>YouTube URL</label><input class="field" id="youtube_url" type="url" placeholder="https://youtube.com/"></div>
-<div><label>Languages (comma separated)</label><input class="field" id="languages" placeholder="Hindi, English"></div><div><label>Platforms (comma separated)</label><input class="field" id="platforms" placeholder="Instagram, YouTube"></div>
-<div class="full"><label>Intro video (MP4 / MOV / WebM, max 50 MB)</label><input class="field" id="video" type="file" accept="video/mp4,video/quicktime,video/webm"><div class="small" id="videoStatus"></div></div>
-<div class="full"><label>Portfolio URL</label><input class="field" id="portfolio_url" type="url"></div><div class="full"><label>Public bio</label><textarea class="field" id="bio" rows="3"></textarea></div>
-<div><label><input type="checkbox" id="published"> Publish in public directory</label></div></div><p><button class="btn" type="submit" id="saveBtn">Save profile</button> <button class="btn secondary" type="button" id="clearBtn">Clear</button></p><div id="saveStatus" class="small"></div></form></div>
-<div class="panel"><h2>Published creator profiles</h2><div id="profiles">Loading…</div></div></section></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-const $=id=>document.getElementById(id);let sb=null,user=null,videoUrl=null,profileImageUrl=null;const config=window.SUPABASE_CONFIG||{};if(config.url&&config.anonKey&&window.supabase)sb=window.supabase.createClient(config.url,config.anonKey);
-const msg=(id,t)=>$(id).textContent=t;async function isAdmin(){const {data,error}=await sb.rpc('is_admin');if(error){console.error('Admin check failed:',error);msg('loginStatus','Admin check error: '+error.message);return null;}return data===true}
-async function start(){if(!sb){msg('loginStatus','Add Supabase URL and publishable key in config.js first.');return;}const {data,error}=await sb.auth.getSession();if(error){msg('loginStatus',error.message);return;}if(data.session){user=data.session.user;const allowed=await isAdmin();if(allowed===true)showApp();else if(allowed===false){await sb.auth.signOut();msg('loginStatus','This account is not authorised as an admin.');}}}
-function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');loadApps();loadProfiles()}
-$('loginBtn').onclick=async()=>{if(!sb)return msg('loginStatus','Supabase config missing.');msg('loginStatus','Signing in…');const {data,error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)return msg('loginStatus',error.message);user=data.user;const allowed=await isAdmin();if(allowed===true)showApp();else if(allowed===false){await sb.auth.signOut();msg('loginStatus','This account is not authorised as an admin.');}};
-$('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
-async function loadApps(){const {data,error}=await sb.from('creator_applications').select('*').order('created_at',{ascending:false}).limit(100);if(error){$('applications').textContent='Could not load applications: '+error.message;return;}window.appsData=data||[];$('totalApps').textContent=window.appsData.length;$('newApps').textContent=window.appsData.filter(a=>(a.status||'new')==='new').length;renderApps();}
-function renderApps(){const q=($('applicationSearch')?.value||'').trim().toLowerCase();const data=(window.appsData||[]).filter(a=>[a.full_name,a.city,a.state,a.country,a.email,a.status,a.whatsapp].some(v=>String(v||'').toLowerCase().includes(q)));$('applications').innerHTML=data.map(a=>`<article class="panel" style="margin:12px 0;padding:16px"><div class="row"><div><b>${safe(a.full_name)}</b><div class="small">${safe([a.city,a.state,a.country].filter(Boolean).join(', '))} · ${safe(a.email||'')}</div><div class="small">${safe((a.niches||[]).join(', '))} · Status: ${safe(a.status||'new')}</div></div><div><button class="btn secondary" onclick="useApplication('${a.id}')">Use details</button> <button class="btn secondary" onclick="markReviewed('${a.id}')">Reviewed</button></div></div><details><summary style="cursor:pointer;font-size:13px;font-weight:bold;padding-top:10px">View full application</summary><div class="grid" style="margin-top:12px"><div><div class="small">WhatsApp</div><b>${safe(a.whatsapp||'—')}</b></div><div><div class="small">Creator type</div><b>${safe(a.creator_type||'—')}</b></div><div><div class="small">Average views</div><b>${safe(a.average_views||'—')}</b></div><div><div class="small">Languages</div><b>${safe((a.languages||[]).join(', ')||'—')}</b></div><div><div class="small">Platforms</div><b>${safe((a.platforms||[]).join(', ')||'—')}</b></div><div><div class="small">Content formats</div><b>${safe((a.formats||[]).join(', ')||'—')}</b></div><div class="full"><div class="small">Instagram</div>${safe(a.instagram_url||'—')}</div><div class="full"><div class="small">Portfolio / sample link</div>${a.portfolio_url?`<a href="${safe(a.portfolio_url)}" target="_blank" rel="noopener noreferrer">${safe(a.portfolio_url)}</a>`:'—'}</div><div class="full"><div class="small">Intro video</div>${a.intro_video_url?`<a href="${safe(a.intro_video_url)}" target="_blank" rel="noopener noreferrer">Open uploaded video ↗</a>`:'—'}</div><div class="full"><div class="small">Creator bio</div><p>${safe(a.bio||'—')}</p></div><div class="full small">Submitted: ${a.created_at?safe(new Date(a.created_at).toLocaleString()):'—'}</div></div></details></article>`).join('')||'No matching applications.';}
-$('applicationSearch').addEventListener('input',renderApps);
-const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-window.useApplication=id=>{const a=window.appsData.find(x=>x.id===id);if(!a)return;$('profileForm').reset();$('profile_id').value='';videoUrl=a.intro_video_url||null;profileImageUrl=null;$('photoStatus').textContent='';$('editorTitle').textContent='Add creator profile from application';$('name').value=a.full_name||'';$('country').value=a.country||'India';$('state').value=a.state||'';$('city').value=a.city||'';$('private_email').value=a.email||'';$('private_whatsapp').value=a.whatsapp||'';$('instagram_url').value=a.instagram_url||'';$('niches').value=(a.niches||[]).join(', ');$('languages').value=(a.languages||[]).join(', ');$('platforms').value=(a.platforms||[]).join(', ');$('portfolio_url').value=a.portfolio_url||'';$('bio').value=a.bio||'';$('published').checked=false;$('profileForm').scrollIntoView({behavior:'smooth',block:'start'});msg('saveStatus','Application details loaded. Review details and choose whether to publish.');};
-window.markReviewed=async id=>{const {error}=await sb.from('creator_applications').update({status:'reviewed'}).eq('id',id);if(error)alert(error.message);else loadApps()};
-async function loadProfiles(){const {data,error}=await sb.from('creator_profiles').select('*').order('created_at',{ascending:false});if(error){$('profiles').textContent=error.message;return;}$('profiles').innerHTML=(data||[]).map(p=>`<div class="row"><div><b>${safe(p.full_name)}</b><div class="small">${safe([p.city,p.country].filter(Boolean).join(', '))} · ${p.published?'Published':'Draft'}</div></div><div><button class="btn secondary" onclick="editProfile('${p.id}')">Edit</button> <button class="btn secondary" onclick="deleteProfile('${p.id}')">Delete</button></div></div>`).join('')||'No profiles yet.';window.profilesData=data||[]}
-window.editProfile=async id=>{const p=window.profilesData.find(x=>x.id===id);if(!p)return;$('profile_id').value=p.id;$('name').value=p.full_name||'';$('country').value=p.country||'India';$('state').value=p.state||'';$('city').value=p.city||'';$('niches').value=(p.niches||[]).join(', ');$('instagram_url').value=p.instagram_url||'';$('youtube_url').value=p.youtube_url||'';$('languages').value=(p.languages||[]).join(', ');$('platforms').value=(p.platforms||[]).join(', ');$('portfolio_url').value=p.portfolio_url||'';$('bio').value=p.bio||'';$('published').checked=!!p.published;videoUrl=p.intro_video_url||null;profileImageUrl=p.profile_image_url||null;$('photoStatus').textContent=profileImageUrl?'Current photo saved. Choose another file to replace it.':'No profile photo uploaded yet.';$('editorTitle').textContent='Edit creator profile';const {data:priv}=await sb.from('creator_private').select('email,whatsapp').eq('creator_id',id).maybeSingle();$('private_email').value=priv?.email||'';$('private_whatsapp').value=priv?.whatsapp||'';$('profileForm').scrollIntoView({behavior:'smooth',block:'start'});msg('saveStatus','Profile loaded. Make your changes and tap Save profile.');};
-window.deleteProfile=async id=>{if(!confirm('Delete this creator profile?'))return;const {error}=await sb.from('creator_profiles').delete().eq('id',id);if(error)alert(error.message);else loadProfiles()};
-$('clearBtn').onclick=()=>{$('profileForm').reset();$('profile_id').value='';$('country').value='India';videoUrl=null;profileImageUrl=null;$('photoStatus').textContent='';$('editorTitle').textContent='Add / edit creator profile'};
-$('profileForm').onsubmit=async e=>{e.preventDefault();msg('saveStatus','Saving…');const id=$('profile_id').value;const payload={full_name:$('name').value.trim(),country:$('country').value.trim()||'India',state:$('state').value.trim()||null,city:$('city').value.trim()||null,niches:$('niches').value.split(',').map(x=>x.trim()).filter(Boolean),primary_niche:$('niches').value.split(',').map(x=>x.trim()).filter(Boolean)[0]||null,languages:$('languages').value.split(',').map(x=>x.trim()).filter(Boolean),platforms:$('platforms').value.split(',').map(x=>x.trim()).filter(Boolean),instagram_url:$('instagram_url').value.trim()||null,youtube_url:$('youtube_url').value.trim()||null,portfolio_url:$('portfolio_url').value.trim()||null,bio:$('bio').value.trim()||null,intro_video_url:videoUrl,profile_image_url:profileImageUrl,published:$('published').checked};let {data,error}=id?await sb.from('creator_profiles').update(payload).eq('id',id).select('id').single():await sb.from('creator_profiles').insert(payload).select('id').single();if(error){msg('saveStatus',error.message);return;}const profileId=data.id;const priv={creator_id:profileId,email:$('private_email').value.trim()||null,whatsapp:$('private_whatsapp').value.trim()||null};const pr=await sb.from('creator_private').upsert(priv,{onConflict:'creator_id'});if(pr.error){msg('saveStatus','Profile saved, but private contact details failed: '+pr.error.message);return;}msg('saveStatus','Profile saved.');$('profileForm').reset();$('profile_id').value='';videoUrl=null;profileImageUrl=null;loadProfiles()};
-$('profilePhoto').onchange=async()=>{const f=$('profilePhoto').files[0];if(!f)return;if(f.size>5*1024*1024){msg('photoStatus','Photo is over 5 MB. Choose a smaller image.');$('profilePhoto').value='';return;}if(!['image/jpeg','image/png','image/webp'].includes(f.type)){msg('photoStatus','Choose JPG, PNG or WebP.');$('profilePhoto').value='';return;}msg('photoStatus','Uploading photo…');const path=`profile-${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;const {data,error}=await sb.storage.from('creator-photos').upload(path,f,{upsert:false,contentType:f.type});if(error){msg('photoStatus',error.message);return;}profileImageUrl=sb.storage.from('creator-photos').getPublicUrl(data.path).data.publicUrl;msg('photoStatus','Photo uploaded. Tap Save profile to attach it.');};
-$('video').onchange=async()=>{const f=$('video').files[0];if(!f)return;if(f.size>50*1024*1024){msg('videoStatus','File is over 50 MB. Choose a smaller video.');$('video').value='';return;}if(!['video/mp4','video/quicktime','video/webm'].includes(f.type)){msg('videoStatus','Choose MP4, MOV or WebM.');$('video').value='';return;}msg('videoStatus','Uploading…');const path=`${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;const {data,error}=await sb.storage.from('creator-videos').upload(path,f,{upsert:false,contentType:f.type});if(error){msg('videoStatus',error.message);return;}videoUrl=sb.storage.from('creator-videos').getPublicUrl(data.path).data.publicUrl;msg('videoStatus','Video uploaded and attached to this profile.')};
+async function isAdmin(){
+  var r = await sb.rpc("is_admin");
+  if(r.error){ msg("login-status","Admin check error: "+r.error.message); return null; }
+  return r.data === true;
+}
+async function start(){
+  if(!sb){ msg("login-status","Supabase library could not load. Check your internet and refresh."); return; }
+  var r = await sb.auth.getSession();
+  if(r.error){ msg("login-status", r.error.message); return; }
+  if(r.data.session){
+    var allowed = await isAdmin();
+    if(allowed===true) showApp();
+    else if(allowed===false){ await sb.auth.signOut(); msg("login-status","This account is not authorised as an admin."); }
+  }
+}
+function showApp(){
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  loadApps(); loadProfiles();
+}
+$("login-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  if(!sb) return msg("login-status","Supabase library could not load. Refresh and try again.");
+  var btn=$("login-btn"); btn.disabled=true; msg("login-status","Signing in…");
+  var r = await sb.auth.signInWithPassword({email:$("email").value.trim(), password:$("password").value});
+  if(r.error){ btn.disabled=false; return msg("login-status", r.error.message); }
+  var allowed = await isAdmin();
+  btn.disabled=false;
+  if(allowed===true) showApp();
+  else if(allowed===false){ await sb.auth.signOut(); msg("login-status","This account is not authorised as an admin."); }
+});
+$("logout-btn").addEventListener("click", async function(){ await sb.auth.signOut(); location.reload(); });
+
+async function loadApps(){
+  var r = await sb.from("creator_applications").select("*").order("created_at",{ascending:false}).limit(100);
+  if(r.error){ $("applications").innerHTML='<p class="small">Could not load applications: '+esc(r.error.message)+'</p>'; return; }
+  apps = r.data || [];
+  $("stat-total").textContent = apps.length;
+  $("stat-new").textContent = apps.filter(function(a){return (a.status||"new")==="new";}).length;
+  renderApps();
+}
+function detail(label,value){
+  return '<div><div class="small">'+esc(label)+'</div><b>'+esc(value||"—")+'</b></div>';
+}
+function renderApps(){
+  var q = $("app-search").value.trim().toLowerCase();
+  var list = apps.filter(function(a){
+    return [a.full_name,a.city,a.state,a.country,a.email,a.status,a.whatsapp].some(function(v){
+      return String(v||"").toLowerCase().indexOf(q)>-1;
+    });
+  });
+  if(!list.length){ $("applications").innerHTML='<p class="small">No applications yet. Naya creator form bharega toh yahan dikhega.</p>'; return; }
+  $("applications").innerHTML = list.map(function(a){
+    var isNew = (a.status||"new")==="new";
+    var loc = [a.city,a.state,a.country].filter(Boolean).join(", ");
+    var links = "";
+    if(a.instagram_url) links += '<div><div class="small">Instagram</div><b><a href="'+esc(a.instagram_url)+'" target="_blank" rel="noopener">'+esc(a.instagram_url)+'</a></b></div>';
+    if(a.portfolio_url) links += '<div><div class="small">Portfolio / sample</div><b><a href="'+esc(a.portfolio_url)+'" target="_blank" rel="noopener">Open sample ↗</a></b></div>';
+    if(a.intro_video_url) links += '<div><div class="small">Intro video</div><b><a href="'+esc(a.intro_video_url)+'" target="_blank" rel="noopener">Open video ↗</a></b></div>';
+    return '<article class="card"><div class="row"><div><h3>'+esc(a.full_name)
+      + '<span class="badge'+(isNew?"":" dim")+'">'+esc(a.status||"new")+'</span></h3>'
+      + '<p class="small">'+esc(loc)+' · '+esc(a.email||"")+'</p>'
+      + '<p class="small">'+esc(arr(a.niches))+'</p></div></div>'
+      + '<details><summary>View full application</summary><div class="detail-grid">'
+      + detail("WhatsApp",a.whatsapp) + detail("Creator type",a.creator_type)
+      + detail("Average views",a.average_views) + detail("Languages",arr(a.languages))
+      + detail("Platforms",arr(a.platforms)) + detail("Content formats",arr(a.formats))
+      + links
+      + '<div class="full"><div class="small">Bio / rate / notes</div><b>'+esc(a.bio||"—")+'</b></div>'
+      + detail("Submitted", a.created_at ? new Date(a.created_at).toLocaleString() : "")
+      + '</div></details>'
+      + '<div class="actions">'
+      + '<button class="btn small" type="button" data-publish="'+esc(a.id)+'">Publish creator</button>'
+      + '<button class="btn ghost small" type="button" data-edit-app="'+esc(a.id)+'">Edit &amp; publish</button>'
+      + (isNew ? '<button class="btn ghost small" type="button" data-reviewed="'+esc(a.id)+'">Mark reviewed</button>' : '')
+      + '</div></article>';
+  }).join("");
+  $("applications").querySelectorAll("[data-publish]").forEach(function(b){
+    b.addEventListener("click",function(){ publishApplication(b.getAttribute("data-publish"), b); });
+  });
+  $("applications").querySelectorAll("[data-edit-app]").forEach(function(b){
+    b.addEventListener("click",function(){ useApplication(b.getAttribute("data-edit-app")); });
+  });
+  $("applications").querySelectorAll("[data-reviewed]").forEach(function(b){
+    b.addEventListener("click",async function(){
+      b.disabled=true;
+      var r = await sb.from("creator_applications").update({status:"reviewed"}).eq("id",b.getAttribute("data-reviewed"));
+      if(r.error){ alert(r.error.message); b.disabled=false; } else loadApps();
+    });
+  });
+}
+$("app-search").addEventListener("input", renderApps);
+
+function profilePayloadFromApplication(a, published){
+  return {
+    full_name:a.full_name, country:a.country||"India", state:a.state||null, city:a.city||null,
+    niches:a.niches||[], primary_niche:(a.niches&&a.niches[0])||null,
+    languages:a.languages||[], platforms:a.platforms||[],
+    instagram_url:a.instagram_url||null, youtube_url:null,
+    portfolio_url:a.portfolio_url||null, bio:publicBio(a.bio),
+    intro_video_url:a.intro_video_url||null, profile_image_url:null,
+    published:published
+  };
+}
+async function saveProfile(payload, privateEmail, privateWhatsapp, existingId){
+  var r = existingId
+    ? await sb.from("creator_profiles").update(payload).eq("id",existingId).select("id").single()
+    : await sb.from("creator_profiles").insert(payload).select("id").single();
+  if(r.error) throw r.error;
+  var pr = await sb.from("creator_private").upsert(
+    {creator_id:r.data.id, email:privateEmail||null, whatsapp:privateWhatsapp||null},
+    {onConflict:"creator_id"});
+  if(pr.error) throw new Error("Profile saved, but private contact details failed: "+pr.error.message);
+  return r.data.id;
+}
+async function publishApplication(id, btn){
+  var a = apps.find(function(x){return String(x.id)===String(id);});
+  if(!a) return;
+  if(!confirm("Publish " + a.full_name + " on the website directory?")) return;
+  btn.disabled=true; btn.textContent="Publishing…";
+  try{
+    await saveProfile(profilePayloadFromApplication(a,true), a.email, a.whatsapp, null);
+    await sb.from("creator_applications").update({status:"reviewed"}).eq("id",id);
+    alert(a.full_name + " is now published on the website.");
+    loadApps(); loadProfiles();
+  }catch(err){ alert(err.message||err); btn.disabled=false; btn.textContent="Publish creator"; }
+}
+function useApplication(id){
+  var a = apps.find(function(x){return String(x.id)===String(id);});
+  if(!a) return;
+  $("profile-form").reset(); $("profile-id").value="";
+  editingMedia = {intro_video_url:a.intro_video_url||null, profile_image_url:null};
+  $("editor-title").textContent="Publish creator from application";
+  $("p-name").value=a.full_name||""; $("p-country").value=a.country||"India";
+  $("p-state").value=a.state||""; $("p-city").value=a.city||"";
+  $("p-email").value=a.email||""; $("p-whatsapp").value=a.whatsapp||"";
+  $("p-instagram").value=a.instagram_url||""; $("p-niches").value=arr(a.niches);
+  $("p-languages").value=arr(a.languages); $("p-platforms").value=arr(a.platforms);
+  $("p-portfolio").value=a.portfolio_url||""; $("p-bio").value=publicBio(a.bio)||"";
+  $("p-published").checked=true;
+  $("profile-form").scrollIntoView({behavior:"smooth",block:"start"});
+  msg("save-status","Details bhar gayi hain. Check karke Save profile dabao — creator website par live ho jayega.");
+}
+
+async function loadProfiles(){
+  var r = await sb.from("creator_profiles").select("*").order("created_at",{ascending:false});
+  if(r.error){ $("profiles").innerHTML='<p class="small">'+esc(r.error.message)+'</p>'; return; }
+  profiles = r.data || [];
+  $("stat-published").textContent = profiles.filter(function(p){return p.published;}).length;
+  if(!profiles.length){ $("profiles").innerHTML='<p class="small">No profiles yet.</p>'; return; }
+  $("profiles").innerHTML = profiles.map(function(p){
+    return '<div class="profile-row"><div><h3>'+esc(p.full_name)
+      + '<span class="badge'+(p.published?"":" dim")+'">'+(p.published?"Published":"Draft")+'</span></h3>'
+      + '<p class="small">'+esc([p.city,p.state,p.country].filter(Boolean).join(", "))+' · '+esc(arr(p.niches))+'</p></div>'
+      + '<div class="actions" style="margin-top:0">'
+      + '<button class="btn '+(p.published?"ghost":"")+' small" type="button" data-toggle="'+esc(p.id)+'">'+(p.published?"Unpublish":"Publish")+'</button>'
+      + '<button class="btn ghost small" type="button" data-edit="'+esc(p.id)+'">Edit</button>'
+      + '<button class="btn danger small" type="button" data-delete="'+esc(p.id)+'">Delete</button>'
+      + '</div></div>';
+  }).join("");
+  $("profiles").querySelectorAll("[data-toggle]").forEach(function(b){
+    b.addEventListener("click",async function(){
+      var p = profiles.find(function(x){return String(x.id)===b.getAttribute("data-toggle");});
+      if(!p) return;
+      b.disabled=true;
+      var r = await sb.from("creator_profiles").update({published:!p.published}).eq("id",p.id);
+      if(r.error){ alert(r.error.message); b.disabled=false; } else loadProfiles();
+    });
+  });
+  $("profiles").querySelectorAll("[data-edit]").forEach(function(b){
+    b.addEventListener("click",function(){ editProfile(b.getAttribute("data-edit")); });
+  });
+  $("profiles").querySelectorAll("[data-delete]").forEach(function(b){
+    b.addEventListener("click",async function(){
+      var p = profiles.find(function(x){return String(x.id)===b.getAttribute("data-delete");});
+      if(!p || !confirm("Delete " + p.full_name + "'s profile permanently?")) return;
+      b.disabled=true;
+      var r = await sb.from("creator_profiles").delete().eq("id",p.id);
+      if(r.error){ alert(r.error.message); b.disabled=false; } else loadProfiles();
+    });
+  });
+}
+async function editProfile(id){
+  var p = profiles.find(function(x){return String(x.id)===String(id);});
+  if(!p) return;
+  $("profile-id").value=p.id;
+  editingMedia = {intro_video_url:p.intro_video_url||null, profile_image_url:p.profile_image_url||null};
+  $("editor-title").textContent="Edit creator profile";
+  $("p-name").value=p.full_name||""; $("p-country").value=p.country||"India";
+  $("p-state").value=p.state||""; $("p-city").value=p.city||"";
+  $("p-instagram").value=p.instagram_url||""; $("p-youtube").value=p.youtube_url||"";
+  $("p-niches").value=arr(p.niches); $("p-languages").value=arr(p.languages);
+  $("p-platforms").value=arr(p.platforms); $("p-portfolio").value=p.portfolio_url||"";
+  $("p-bio").value=p.bio||""; $("p-published").checked=!!p.published;
+  var priv = await sb.from("creator_private").select("email,whatsapp").eq("creator_id",id).maybeSingle();
+  $("p-email").value=(priv.data&&priv.data.email)||"";
+  $("p-whatsapp").value=(priv.data&&priv.data.whatsapp)||"";
+  $("profile-form").scrollIntoView({behavior:"smooth",block:"start"});
+  msg("save-status","Profile loaded. Changes karke Save profile dabao.");
+}
+$("clear-btn").addEventListener("click",function(){
+  $("profile-form").reset(); $("profile-id").value=""; $("p-country").value="India";
+  editingMedia={intro_video_url:null,profile_image_url:null};
+  $("editor-title").textContent="Add / edit creator profile"; msg("save-status","");
+});
+$("profile-form").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var btn=$("save-btn"); btn.disabled=true; msg("save-status","Saving…");
+  var niches = csv("p-niches");
+  var payload = {
+    full_name:$("p-name").value.trim(), country:$("p-country").value.trim()||"India",
+    state:$("p-state").value.trim()||null, city:$("p-city").value.trim()||null,
+    niches:niches, primary_niche:niches[0]||null,
+    languages:csv("p-languages"), platforms:csv("p-platforms"),
+    instagram_url:$("p-instagram").value.trim()||null, youtube_url:$("p-youtube").value.trim()||null,
+    portfolio_url:$("p-portfolio").value.trim()||null, bio:$("p-bio").value.trim()||null,
+    intro_video_url:editingMedia.intro_video_url, profile_image_url:editingMedia.profile_image_url,
+    published:$("p-published").checked
+  };
+  try{
+    await saveProfile(payload, $("p-email").value.trim(), $("p-whatsapp").value.trim(), $("profile-id").value||null);
+    msg("save-status", payload.published ? "Profile saved and published — creator website par live hai." : "Profile saved as draft.");
+    $("profile-form").reset(); $("profile-id").value=""; $("p-country").value="India";
+    editingMedia={intro_video_url:null,profile_image_url:null};
+    $("editor-title").textContent="Add / edit creator profile";
+    loadProfiles();
+  }catch(err){ msg("save-status", err.message||String(err)); }
+  btn.disabled=false;
+});
+
 start();
-</script></body></html>
+})();
+</script>
+</body>
+</html>
