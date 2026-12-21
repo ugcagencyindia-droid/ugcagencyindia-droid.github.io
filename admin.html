@@ -53,6 +53,8 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--gold2);font-size:13px
 .profile-row:last-child{border-bottom:0}
 .checkline{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--paper)}
 .checkline input{width:auto;accent-color:var(--gold)}
+.thumb{width:72px;height:72px;object-fit:cover;object-position:center top;border:1px solid var(--line);border-radius:2px;flex:none}
+.app-head{display:flex;gap:16px;align-items:flex-start}
 </style>
 </head>
 <body>
@@ -90,7 +92,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--gold2);font-size:13px
 
     <div class="panel">
       <h2 id="editor-title">Add / edit creator profile</h2>
-      <p class="small">Application se “Edit &amp; publish” dabane par details yahan bhar jayengi. Photo/video purane profile se waise ke waise rehte hain.</p>
+      <p class="small">Application se “Edit &amp; publish” dabane par details yahan bhar jayengi. Photo aur sample video ke link yahan check/badle ja sakte hain — application se aaye hue link apne aap bhar jate hain.</p>
       <form id="profile-form" style="margin-top:18px">
         <input type="hidden" id="profile-id">
         <div class="grid">
@@ -105,7 +107,9 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--gold2);font-size:13px
           <div><label for="p-niches">Niches (comma separated)</label><input id="p-niches" placeholder="Beauty, Skincare, Fashion"></div>
           <div><label for="p-languages">Languages (comma separated)</label><input id="p-languages" placeholder="Hindi, English"></div>
           <div><label for="p-platforms">Platforms (comma separated)</label><input id="p-platforms" placeholder="Instagram, YouTube"></div>
-          <div><label for="p-portfolio">Portfolio / sample link</label><input id="p-portfolio"></div>
+          <div><label for="p-portfolio">Portfolio link (optional)</label><input id="p-portfolio"></div>
+          <div><label for="p-photo">Profile photo URL (shown on card)</label><input id="p-photo" type="url" placeholder="Direct image link"></div>
+          <div><label for="p-sample">Sample video URL (Watch sample button)</label><input id="p-sample" type="url" placeholder="Instagram reel, YouTube, Drive or mp4 link"></div>
           <div class="full"><label for="p-bio">Bio (shown on website)</label><textarea id="p-bio" rows="3"></textarea></div>
           <div class="full"><label class="checkline"><input type="checkbox" id="p-published"> Publish in public directory</label></div>
         </div>
@@ -142,9 +146,16 @@ function csv(id){return $(id).value.split(",").map(function(x){return x.trim();}
 /* Application bio carries private rate + consent notes — never publish those lines. */
 function publicBio(bio){
   return String(bio||"").split("\n").filter(function(line){
-    return !/^Per-video rate:/i.test(line.trim()) && !/^Consent:/i.test(line.trim());
+    return !/^Per-video rate:/i.test(line.trim()) && !/^Consent:/i.test(line.trim())
+      && !/^Profile photo:/i.test(line.trim());
   }).join("\n").trim() || null;
 }
+/* Creator form folds the photo link into bio (no column on applications). */
+function photoFromBio(bio){
+  var m = String(bio||"").match(/^Profile photo:\s*(\S+)\s*$/im);
+  return m ? m[1] : null;
+}
+function applicationPhoto(a){ return a.profile_image_url || photoFromBio(a.bio); }
 
 async function isAdmin(){
   var r = await sb.rpc("is_admin");
@@ -203,9 +214,12 @@ function renderApps(){
     var loc = [a.city,a.state,a.country].filter(Boolean).join(", ");
     var links = "";
     if(a.instagram_url) links += '<div><div class="small">Instagram</div><b><a href="'+esc(a.instagram_url)+'" target="_blank" rel="noopener">'+esc(a.instagram_url)+'</a></b></div>';
-    if(a.portfolio_url) links += '<div><div class="small">Portfolio / sample</div><b><a href="'+esc(a.portfolio_url)+'" target="_blank" rel="noopener">Open sample ↗</a></b></div>';
-    if(a.intro_video_url) links += '<div><div class="small">Intro video</div><b><a href="'+esc(a.intro_video_url)+'" target="_blank" rel="noopener">Open video ↗</a></b></div>';
-    return '<article class="card"><div class="row"><div><h3>'+esc(a.full_name)
+    if(a.portfolio_url) links += '<div><div class="small">Portfolio</div><b><a href="'+esc(a.portfolio_url)+'" target="_blank" rel="noopener">Open portfolio ↗</a></b></div>';
+    if(a.intro_video_url) links += '<div><div class="small">Sample video</div><b><a href="'+esc(a.intro_video_url)+'" target="_blank" rel="noopener">Watch sample ↗</a></b></div>';
+    var photoUrl = applicationPhoto(a);
+    if(photoUrl) links += '<div><div class="small">Profile photo</div><b><a href="'+esc(photoUrl)+'" target="_blank" rel="noopener">Open photo ↗</a></b></div>';
+    var thumb = photoUrl ? '<img class="thumb" src="'+esc(photoUrl)+'" alt="Photo of '+esc(a.full_name)+'" loading="lazy" onerror="this.remove()">' : '';
+    return '<article class="card"><div class="app-head">'+thumb+'<div><h3>'+esc(a.full_name)
       + '<span class="badge'+(isNew?"":" dim")+'">'+esc(a.status||"new")+'</span></h3>'
       + '<p class="small">'+esc(loc)+' · '+esc(a.email||"")+'</p>'
       + '<p class="small">'+esc(arr(a.niches))+'</p></div></div>'
@@ -246,7 +260,7 @@ function profilePayloadFromApplication(a, published){
     languages:a.languages||[], platforms:a.platforms||[],
     instagram_url:a.instagram_url||null, youtube_url:null,
     portfolio_url:a.portfolio_url||null, bio:publicBio(a.bio),
-    intro_video_url:a.intro_video_url||null, profile_image_url:null,
+    intro_video_url:a.intro_video_url||null, profile_image_url:applicationPhoto(a),
     published:published
   };
 }
@@ -277,14 +291,16 @@ function useApplication(id){
   var a = apps.find(function(x){return String(x.id)===String(id);});
   if(!a) return;
   $("profile-form").reset(); $("profile-id").value="";
-  editingMedia = {intro_video_url:a.intro_video_url||null, profile_image_url:null};
+  editingMedia = {intro_video_url:a.intro_video_url||null, profile_image_url:applicationPhoto(a)};
   $("editor-title").textContent="Publish creator from application";
   $("p-name").value=a.full_name||""; $("p-country").value=a.country||"India";
   $("p-state").value=a.state||""; $("p-city").value=a.city||"";
   $("p-email").value=a.email||""; $("p-whatsapp").value=a.whatsapp||"";
   $("p-instagram").value=a.instagram_url||""; $("p-niches").value=arr(a.niches);
   $("p-languages").value=arr(a.languages); $("p-platforms").value=arr(a.platforms);
-  $("p-portfolio").value=a.portfolio_url||""; $("p-bio").value=publicBio(a.bio)||"";
+  $("p-portfolio").value=a.portfolio_url||"";
+  $("p-photo").value=applicationPhoto(a)||""; $("p-sample").value=a.intro_video_url||"";
+  $("p-bio").value=publicBio(a.bio)||"";
   $("p-published").checked=true;
   $("profile-form").scrollIntoView({behavior:"smooth",block:"start"});
   msg("save-status","Details bhar gayi hain. Check karke Save profile dabao — creator website par live ho jayega.");
@@ -297,9 +313,12 @@ async function loadProfiles(){
   $("stat-published").textContent = profiles.filter(function(p){return p.published;}).length;
   if(!profiles.length){ $("profiles").innerHTML='<p class="small">No profiles yet.</p>'; return; }
   $("profiles").innerHTML = profiles.map(function(p){
-    return '<div class="profile-row"><div><h3>'+esc(p.full_name)
+    var pThumb = p.profile_image_url ? '<img class="thumb" src="'+esc(p.profile_image_url)+'" alt="Photo of '+esc(p.full_name)+'" loading="lazy" onerror="this.remove()">' : '';
+    return '<div class="profile-row"><div class="app-head">'+pThumb+'<div><h3>'+esc(p.full_name)
       + '<span class="badge'+(p.published?"":" dim")+'">'+(p.published?"Published":"Draft")+'</span></h3>'
-      + '<p class="small">'+esc([p.city,p.state,p.country].filter(Boolean).join(", "))+' · '+esc(arr(p.niches))+'</p></div>'
+      + '<p class="small">'+esc([p.city,p.state,p.country].filter(Boolean).join(", "))+' · '+esc(arr(p.niches))+'</p>'
+      + (p.intro_video_url ? '<p class="small"><a href="'+esc(p.intro_video_url)+'" target="_blank" rel="noopener">Watch sample ↗</a></p>' : '')
+      + '</div></div>'
       + '<div class="actions" style="margin-top:0">'
       + '<button class="btn '+(p.published?"ghost":"")+' small" type="button" data-toggle="'+esc(p.id)+'">'+(p.published?"Unpublish":"Publish")+'</button>'
       + '<button class="btn ghost small" type="button" data-edit="'+esc(p.id)+'">Edit</button>'
@@ -339,6 +358,7 @@ async function editProfile(id){
   $("p-instagram").value=p.instagram_url||""; $("p-youtube").value=p.youtube_url||"";
   $("p-niches").value=arr(p.niches); $("p-languages").value=arr(p.languages);
   $("p-platforms").value=arr(p.platforms); $("p-portfolio").value=p.portfolio_url||"";
+  $("p-photo").value=p.profile_image_url||""; $("p-sample").value=p.intro_video_url||"";
   $("p-bio").value=p.bio||""; $("p-published").checked=!!p.published;
   var priv = await sb.from("creator_private").select("email,whatsapp").eq("creator_id",id).maybeSingle();
   $("p-email").value=(priv.data&&priv.data.email)||"";
@@ -362,7 +382,7 @@ $("profile-form").addEventListener("submit",async function(e){
     languages:csv("p-languages"), platforms:csv("p-platforms"),
     instagram_url:$("p-instagram").value.trim()||null, youtube_url:$("p-youtube").value.trim()||null,
     portfolio_url:$("p-portfolio").value.trim()||null, bio:$("p-bio").value.trim()||null,
-    intro_video_url:editingMedia.intro_video_url, profile_image_url:editingMedia.profile_image_url,
+    intro_video_url:$("p-sample").value.trim()||null, profile_image_url:$("p-photo").value.trim()||null,
     published:$("p-published").checked
   };
   try{

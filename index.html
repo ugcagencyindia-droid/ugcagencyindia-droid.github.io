@@ -97,9 +97,9 @@ label{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:upperca
 @media(max-width:640px){.creator-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
 .creator{background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s ease}
 .creator:hover{border-color:rgba(197,164,106,.5)}
-.creator-top{background:var(--panel2);border-bottom:1px solid var(--line);padding:20px 20px 16px;min-height:78px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-.creator-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.creator-initial{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1;color:var(--gold)}
+.creator-top{background:var(--panel2);border-bottom:1px solid var(--line);aspect-ratio:16/11;display:grid;place-items:center;position:relative;overflow:hidden}
+.creator-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.creator-initial{font-family:var(--serif);font-size:40px;font-weight:500;line-height:1;color:var(--gold)}
 .creator-body{padding:20px;display:flex;flex-direction:column;gap:9px;flex:1}
 .creator-body h3{font-size:20px;font-weight:600;line-height:1.25}
 .loc{color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
@@ -107,8 +107,22 @@ label{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:upperca
 .tag{color:var(--gold2);font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .tag:not(:last-child)::after{content:" ·";color:var(--muted)}
 .meta{color:var(--muted);font-size:13px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.creator .btn{margin-top:auto;width:100%;padding:12px 10px;font-size:9.5px;letter-spacing:.14em}
-.creator .sample{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.creator-actions{margin-top:auto;display:grid;gap:8px;padding-top:8px}
+.creator .btn{width:100%;padding:12px 10px;font-size:9.5px;letter-spacing:.14em}
+/* Sample video modal */
+.modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(10,10,8,.88)}
+.modal-box{position:relative;background:var(--panel);border:1px solid var(--line-strong);border-radius:2px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:26px}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.modal-head h3{font-size:24px;font-weight:600;line-height:1.2}
+.modal-close{background:transparent;border:1px solid var(--line-strong);border-radius:2px;color:var(--paper);width:40px;height:40px;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.modal-close:hover{border-color:var(--gold);color:var(--gold2)}
+.modal-media{aspect-ratio:16/9;background:#0d0d0b;border:1px solid var(--line)}
+.modal-media iframe,.modal-media video{width:100%;height:100%;border:0;display:block}
+.modal-fallback{padding:44px 28px;text-align:center;color:var(--muted)}
+.modal-fallback .btn{margin-top:18px}
+body.modal-open{overflow:hidden}
 /* Packages */
 .pack{position:relative;display:flex;flex-direction:column}
 .pack.popular{border-color:var(--gold)}
@@ -152,8 +166,8 @@ legend{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:upperc
   .stats{grid-template-columns:1fr}
   .stat{padding:18px 0}
   .stat+.stat{border-left:none;border-top:1px solid var(--line);padding-left:0}
-  .creator-top{padding:16px 14px 12px;min-height:64px}
-  .creator-initial{font-size:26px}
+  .creator-initial{font-size:30px}
+  .modal{padding:12px}.modal-box{padding:18px}
   .creator-body{padding:14px;gap:7px}
   .creator-body h3{font-size:17px}
   .creator .btn{padding:11px 6px;font-size:9px;letter-spacing:.1em}
@@ -364,7 +378,9 @@ footer strong{font-family:var(--serif);font-size:22px;font-weight:600}
           <div class="field"><label for="c-views">Average views per video</label>
             <select id="c-views" name="views"><option value="">Select range…</option><option>Under 1k</option><option>1k – 10k</option><option>10k – 50k</option><option>50k – 1 lakh</option><option>Above 1 lakh</option></select></div>
           <div class="field"><label for="c-rate">Your per-video rate (₹) <span class="req">*</span></label><input id="c-rate" name="rate" type="number" min="0" step="100" required placeholder="e.g. 5000"><p class="hint">Private — only our team sees this.</p></div>
-          <div class="field full"><label for="c-portfolio">Portfolio / sample video link</label><input id="c-portfolio" name="portfolio" type="url" placeholder="Link to your best UGC-style video"></div>
+          <div class="field"><label for="c-photo">Profile photo link</label><input id="c-photo" name="photo" type="url" placeholder="Direct link to a clear photo of you"><p class="hint">Shown on your creator card so brands can see you. A direct image link works best.</p></div>
+          <div class="field"><label for="c-sample">Best sample video link</label><input id="c-sample" name="sample" type="url" placeholder="Instagram reel, YouTube or Drive link"><p class="hint">Your best UGC-style video — brands can watch it from your card.</p></div>
+          <div class="field full"><label for="c-portfolio">Portfolio link (optional)</label><input id="c-portfolio" name="portfolio" type="url" placeholder="Canva / Drive / portfolio page with more of your work"></div>
           <fieldset class="field full"><legend>Your niches <span class="req">*</span></legend>
             <div class="checks" id="c-niches"></div>
           </fieldset>
@@ -373,7 +389,7 @@ footer strong{font-family:var(--serif);font-size:22px;font-weight:600}
           </fieldset>
           <div class="field full"><label for="c-bio">Tell us about your content</label><textarea id="c-bio" name="bio" rows="3" placeholder="Your style, what you love creating, brands you have worked with…"></textarea></div>
           <div class="field full">
-            <label class="consent"><input type="checkbox" id="c-consent" required> <span>I allow UGC Agency India to publish my name, city, niches and sample video on this website so brands can discover me. <span class="req">*</span></span></label>
+            <label class="consent"><input type="checkbox" id="c-consent" required> <span>I allow UGC Agency India to publish my name, city, niches, profile photo and sample video on this website so brands can discover me. <span class="req">*</span></span></label>
           </div>
         </div>
         <div class="form-actions">
@@ -437,6 +453,16 @@ footer strong{font-family:var(--serif);font-size:22px;font-weight:600}
     </div>
   </div>
 </footer>
+<div class="modal" id="sample-modal" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><p class="kicker">Sample work</p><h3 id="sample-modal-title">Creator sample</h3></div>
+      <button class="modal-close" type="button" id="sample-modal-close" aria-label="Close sample video">&times;</button>
+    </div>
+    <div id="sample-modal-body"></div>
+  </div>
+</div>
 <script>
 (function(){
 "use strict";
@@ -463,9 +489,9 @@ var SNAPSHOT = [
  ["Simran Sah","Aurangabad","Bihar",["Beauty","Skincare","Fashion"]],
  ["Vanya Ritvi","Bangalore","Karnataka",["Beauty","Fashion","Food"]],
  ["Sejal Jain","Indore","Madhya Pradesh",["Beauty","Skincare","Fashion"]]
-].map(function(r){return {full_name:r[0],city:r[1],state:r[2],niches:r[3],languages:[],platforms:[],portfolio_url:"",bio:""};});
+].map(function(r){return {full_name:r[0],city:r[1],state:r[2],niches:r[3],languages:[],platforms:[],portfolio_url:"",intro_video_url:"",profile_image_url:"",bio:""};});
 
-var creators = [], activeNiche = "All";
+var creators = [], activeNiche = "All", lastRendered = [];
 var PAGE_SIZE = 6, visibleCount = PAGE_SIZE;
 var grid = document.getElementById("creator-grid");
 var statusEl = document.getElementById("dir-status");
@@ -520,23 +546,94 @@ function render(){
     grid.innerHTML = '<div class="card" style="grid-column:1/-1"><h3>No creators match that search yet</h3><p>Tell us what you are looking for and we will find the right fit.</p><p style="margin-top:1rem"><a class="btn btn-primary btn-sm" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hi, I'm looking for a UGC creator for my brand. Product: \nNiche: \nBudget: ")+'" target="_blank" rel="noopener">Ask us on WhatsApp</a></p></div>';
     return;
   }
-  grid.innerHTML = list.slice(0, visibleCount).map(function(c){
+  lastRendered = list.slice(0, visibleCount);
+  grid.innerHTML = lastRendered.map(function(c, idx){
     var tags = (c.niches||[]).slice(0,3).map(function(n){return '<span class="tag">'+esc(n)+'</span>';}).join("");
     var meta = [];
     if(c.languages && c.languages.length) meta.push("Languages: " + c.languages.join(", "));
     if(c.platforms && c.platforms.length) meta.push("Platforms: " + c.platforms.join(", "));
     var bio = c.bio ? '<p class="meta" title="'+esc(c.bio)+'">'+esc(String(c.bio).slice(0,90))+(String(c.bio).length>90?"…":"")+'</p>' : "";
-    var sample = c.portfolio_url ? '<p class="sample"><a href="'+esc(c.portfolio_url)+'" target="_blank" rel="noopener">View sample work ↗</a></p>' : "";
-    return '<article class="creator"><div class="creator-top"><span class="creator-initial" aria-hidden="true">'+esc(initials(c.full_name))+'</span></div>'
+    var sampleUrl = c.intro_video_url || c.portfolio_url || "";
+    var sample = sampleUrl ? '<button class="btn btn-ghost btn-sm" type="button" data-watch="'+idx+'" aria-label="Watch sample video by '+esc(c.full_name)+'">Watch sample</button>' : "";
+    var photo = c.profile_image_url ? '<img src="'+esc(c.profile_image_url)+'" alt="Photo of '+esc(c.full_name)+'" loading="lazy" onerror="this.remove()">' : "";
+    return '<article class="creator"><div class="creator-top"><span class="creator-initial" aria-hidden="true">'+esc(initials(c.full_name))+'</span>'+photo+'</div>'
       + '<div class="creator-body"><h3>'+esc(c.full_name)+'</h3>'
       + '<p class="loc">'+esc(cleanCity(c.city,c.state))+'</p>'
       + '<div class="tags">'+tags+'</div>' + bio
       + (meta.length?'<p class="meta">'+esc(meta.join(" · "))+'</p>':"")
-      + sample
-      + '<a class="btn btn-primary btn-sm" href="'+enquireLink(c.full_name)+'" target="_blank" rel="noopener">Enquire for this creator</a>'
+      + '<div class="creator-actions">' + sample
+      + '<a class="btn btn-primary btn-sm" href="'+enquireLink(c.full_name)+'" target="_blank" rel="noopener">Enquire for this creator</a></div>'
       + '</div></article>';
   }).join("");
 }
+/* ---------- Sample video modal ---------- */
+var modal = document.getElementById("sample-modal");
+var modalBody = document.getElementById("sample-modal-body");
+var modalTitle = document.getElementById("sample-modal-title");
+var lastFocus = null;
+function embedFor(url){
+  var u;
+  try{ u = new URL(url); }catch(e){ return null; }
+  if(u.protocol!=="https:" && u.protocol!=="http:") return null;
+  var host = u.hostname.replace(/^www\./,"").replace(/^m\./,"");
+  var m;
+  if(host==="youtube.com" || host==="youtube-nocookie.com"){
+    var id = u.searchParams.get("v");
+    if(!id){ m = u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{6,})/); id = m && m[1]; }
+    if(id) return {type:"iframe", src:"https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0"};
+  }
+  if(host==="youtu.be"){
+    m = u.pathname.match(/^\/([\w-]{6,})/);
+    if(m) return {type:"iframe", src:"https://www.youtube-nocookie.com/embed/"+m[1]+"?autoplay=1&rel=0"};
+  }
+  if(host==="instagram.com"){
+    m = u.pathname.match(/^\/(?:reel|reels|p|tv)\/([\w-]+)/);
+    if(m) return {type:"iframe", src:"https://www.instagram.com/p/"+m[1]+"/embed"};
+  }
+  if(host==="drive.google.com"){
+    m = u.pathname.match(/\/file\/d\/([\w-]+)/);
+    var fid = m ? m[1] : u.searchParams.get("id");
+    if(fid) return {type:"iframe", src:"https://drive.google.com/file/d/"+fid+"/preview"};
+  }
+  if(/\.(mp4|webm)(\?|$)/i.test(u.pathname + u.search)) return {type:"video", src:url};
+  return {type:"link", src:url};
+}
+function openSample(c){
+  var url = c.intro_video_url || c.portfolio_url || "";
+  var embed = embedFor(url);
+  if(!embed) return;
+  lastFocus = document.activeElement;
+  modalTitle.textContent = c.full_name + " — sample work";
+  if(embed.type==="iframe"){
+    modalBody.innerHTML = '<div class="modal-media"><iframe src="'+esc(embed.src)+'" title="Sample video by '+esc(c.full_name)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+  } else if(embed.type==="video"){
+    modalBody.innerHTML = '<div class="modal-media"><video src="'+esc(embed.src)+'" controls autoplay playsinline aria-label="Sample video by '+esc(c.full_name)+'"></video></div>';
+  } else {
+    modalBody.innerHTML = '<div class="modal-fallback"><p>This sample opens on the creator&rsquo;s portfolio page.</p><a class="btn btn-primary btn-sm" href="'+esc(embed.src)+'" target="_blank" rel="noopener">Open sample work</a></div>';
+  }
+  modal.hidden = false;
+  modal.classList.add("open");
+  document.body.classList.add("modal-open");
+  document.getElementById("sample-modal-close").focus();
+}
+function closeSample(){
+  modal.classList.remove("open");
+  modal.hidden = true;
+  modalBody.innerHTML = ""; /* removing iframe/video stops playback */
+  document.body.classList.remove("modal-open");
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+grid.addEventListener("click",function(e){
+  var b = e.target.closest ? e.target.closest("[data-watch]") : null;
+  if(!b) return;
+  var c = lastRendered[Number(b.getAttribute("data-watch"))];
+  if(c) openSample(c);
+});
+document.getElementById("sample-modal-close").addEventListener("click", closeSample);
+modal.querySelector("[data-close-modal]").addEventListener("click", closeSample);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape" && modal.classList.contains("open")) closeSample();
+});
 searchEl.addEventListener("input",function(){visibleCount=PAGE_SIZE;render();});
 document.getElementById("show-more").addEventListener("click",function(){
   var total = creators.filter(function(c){
@@ -556,7 +653,7 @@ function useSnapshot(note){
 }
 function loadCreators(){
   if(location.protocol === "file:"){ useSnapshot(""); return; }
-  var cols = "full_name,city,state,niches,languages,platforms,portfolio_url,bio";
+  var cols = "full_name,city,state,niches,languages,platforms,portfolio_url,intro_video_url,profile_image_url,bio";
   var url = SUPABASE_URL + "/rest/v1/creator_profiles?select=" + cols + "&published=eq.true&order=full_name.asc";
   fetch(url,{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}})
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
@@ -629,9 +726,11 @@ function creatorWhatsAppText(){
   if(langs.length) lines.push("Languages: "+langs.join(", "));
   if(val("c-views")) lines.push("Average views: "+val("c-views"));
   lines.push("Per-video rate: ₹"+val("c-rate"));
-  if(val("c-portfolio")) lines.push("Portfolio/sample: "+val("c-portfolio"));
+  if(val("c-photo")) lines.push("Profile photo: "+val("c-photo"));
+  if(val("c-sample")) lines.push("Sample video: "+val("c-sample"));
+  if(val("c-portfolio")) lines.push("Portfolio: "+val("c-portfolio"));
   if(val("c-bio")) lines.push("About my content: "+val("c-bio"));
-  lines.push("I allow UGC Agency India to publish my name, city, niches and sample video on their website.");
+  lines.push("I allow UGC Agency India to publish my name, city, niches, profile photo and sample video on their website.");
   return lines.join("\n");
 }
 creatorForm.addEventListener("submit",function(e){
@@ -651,13 +750,17 @@ creatorForm.addEventListener("submit",function(e){
   var bioParts = [];
   if(val("c-bio")) bioParts.push(val("c-bio"));
   bioParts.push("Per-video rate: ₹" + val("c-rate"));
-  bioParts.push("Consent: creator allows UGC Agency India to publish name, city, niches and sample video on the website.");
+  /* creator_applications may not have a profile_image_url column, so the
+     photo link rides in bio (admin-only) like the rate; admin parses it
+     into creator_profiles.profile_image_url on publish. */
+  if(val("c-photo")) bioParts.push("Profile photo: " + val("c-photo"));
+  bioParts.push("Consent: creator allows UGC Agency India to publish name, city, niches, profile photo and sample video on the website.");
   var payload = {
     full_name: val("c-name"), country: val("c-country"), state: val("c-state"), city: val("c-city"),
     email: val("c-email"), whatsapp: val("c-whatsapp"), instagram_url: insta,
     creator_type: val("c-type"), niches: niches, languages: checked("languages"),
     platforms: ["Instagram"], formats: [], average_views: val("c-views") || null,
-    portfolio_url: val("c-portfolio") || null, bio: bioParts.join("\n"), intro_video_url: null
+    portfolio_url: val("c-portfolio") || null, bio: bioParts.join("\n"), intro_video_url: val("c-sample") || null
   };
   btn.disabled = true; btn.textContent = "Submitting…";
   confirmEl.classList.remove("show"); fallback.hidden = true;
