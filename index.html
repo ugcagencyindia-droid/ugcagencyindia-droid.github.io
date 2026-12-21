@@ -224,7 +224,7 @@ footer strong{font-family:var(--serif);font-size:22px;font-weight:600}
         <a class="btn btn-ghost" href="#packages">View Packages</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>15</b><span>published creators</span></div>
+        <div class="stat"><b id="stat-creators">15</b><span>published creators</span></div>
         <div class="stat"><b>All categories</b><span>beauty to tech, food to fitness</span></div>
         <div class="stat"><b>Worldwide</b><span>global creator network</span></div>
       </div>
@@ -659,7 +659,7 @@ function loadCreators(){
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(rows){
       if(!Array.isArray(rows) || !rows.length) throw new Error("empty");
-      creators = rows; renderFilters(); render();
+      creators = rows; document.getElementById("stat-creators").textContent = rows.length; renderFilters(); render();
     })
     .catch(function(){ useSnapshot("Live list could not load right now — showing our current roster. Message us on WhatsApp for the latest availability."); });
 }
