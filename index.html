@@ -513,12 +513,25 @@ function enquireLink(name){
   var msg = "Hi, I'd like to enquire about creator " + name + " for a UGC video.\nBrand: \nProduct: \nBudget: \nTimeline: ";
   return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
 }
-/* Featured creators first: Somya, then Vaishnavi; others keep existing order. */
+/* Top order: Somya, then Vaishnavi; then most complete/professional profiles first —
+   displayable photo + sample/portfolio, photo only, sample/portfolio only, neither.
+   As creators add profile pictures they rise automatically. Stable within each rank. */
+function hasDisplayablePhoto(c){
+  var u = String(c && c.profile_image_url || "").trim().toLowerCase();
+  if(!u) return false;
+  if(u.indexOf("drive.google.com/thumbnail") > -1) return true;
+  return /\.(jpg|jpeg|png|webp)(\?.*)?$/.test(u);
+}
 function creatorRank(c){
   var n = String(c && c.full_name || "").toLowerCase().replace(/[^a-z]+/g," ").trim();
   if(n.indexOf("somya agarwal") > -1) return 0;
   if(n.indexOf("vaishnavi") > -1) return 1;
-  return 2;
+  var photo = hasDisplayablePhoto(c);
+  var sample = !!(c && (c.intro_video_url || c.portfolio_url));
+  if(photo && sample) return 2;
+  if(photo) return 3;
+  if(sample) return 4;
+  return 5;
 }
 function sortCreators(list){
   return list.slice().sort(function(a,b){ return creatorRank(a) - creatorRank(b); });
