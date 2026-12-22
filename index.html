@@ -513,6 +513,16 @@ function enquireLink(name){
   var msg = "Hi, I'd like to enquire about creator " + name + " for a UGC video.\nBrand: \nProduct: \nBudget: \nTimeline: ";
   return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
 }
+/* Featured creators first: Somya, then Vaishnavi; others keep existing order. */
+function creatorRank(c){
+  var n = String(c && c.full_name || "").toLowerCase().replace(/[^a-z]+/g," ").trim();
+  if(n.indexOf("somya agarwal") > -1) return 0;
+  if(n.indexOf("vaishnavi") > -1) return 1;
+  return 2;
+}
+function sortCreators(list){
+  return list.slice().sort(function(a,b){ return creatorRank(a) - creatorRank(b); });
+}
 function renderFilters(){
   var counts = {};
   creators.forEach(function(c){(c.niches||[]).forEach(function(n){counts[n]=(counts[n]||0)+1;});});
@@ -528,11 +538,11 @@ function renderFilters(){
 }
 function render(){
   var q = searchEl.value.trim().toLowerCase();
-  var list = creators.filter(function(c){
+  var list = sortCreators(creators.filter(function(c){
     var inNiche = activeNiche==="All" || (c.niches||[]).indexOf(activeNiche)>-1;
     var hay = (c.full_name+" "+cleanCity(c.city,c.state)+" "+(c.niches||[]).join(" ")).toLowerCase();
     return inNiche && (!q || hay.indexOf(q)>-1);
-  });
+  }));
   var shown = Math.min(visibleCount, list.length);
   statusEl.textContent = "Showing " + shown + " of " + list.length + (list.length===1?" creator":" creators") + (activeNiche!=="All" ? " in " + activeNiche : " on our global roster") + ".";
   var moreBtn = document.getElementById("show-more");
