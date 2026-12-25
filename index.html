@@ -224,7 +224,7 @@ footer strong{font-family:var(--serif);font-size:22px;font-weight:600}
         <a class="btn btn-ghost" href="#packages">View Packages</a>
       </div>
       <div class="stats">
-        <div class="stat"><b id="stat-creators">15</b><span>published creators</span></div>
+        <div class="stat"><b id="stat-creators">28</b><span>published creators</span></div>
         <div class="stat"><b>All categories</b><span>beauty to tech, food to fitness</span></div>
         <div class="stat"><b>Worldwide</b><span>global creator network</span></div>
       </div>
@@ -525,7 +525,7 @@ function hasDisplayablePhoto(c){
 function creatorRank(c){
   var n = String(c && c.full_name || "").toLowerCase().replace(/[^a-z]+/g," ").trim();
   if(n.indexOf("somya agarwal") > -1) return 0;
-  if(n.indexOf("vaishnavi") > -1) return 1;
+  if(n.indexOf("vaishnavi") > -1 && n.indexOf("pawar") > -1) return 1;
   var photo = hasDisplayablePhoto(c);
   var sample = !!(c && (c.intro_video_url || c.portfolio_url));
   if(photo && sample) return 2;
